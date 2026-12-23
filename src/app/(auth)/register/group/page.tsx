@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useRef, useState } from "react"
+import { Suspense, useEffect, useRef, useState } from "react"
 import Link from "next/link"
 import { useRouter, useSearchParams } from "next/navigation"
 import { zodResolver } from "@hookform/resolvers/zod"
@@ -233,7 +233,15 @@ function DetailsStep() {
   )
 }
 
-export default function RegisterGroupPage() {
+function RegisterGroupContent() {
   const step = useSearchParams().get("step")
   return step === "details" ? <DetailsStep /> : <PhoneStep />
+}
+
+export default function RegisterGroupPage() {
+  return (
+    <Suspense fallback={null}>
+      <RegisterGroupContent />
+    </Suspense>
+  )
 }

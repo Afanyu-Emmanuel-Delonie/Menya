@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { Suspense, useEffect, useState } from "react"
 import { useRouter, useSearchParams } from "next/navigation"
 import { Hourglass, TriangleAlert } from "lucide-react"
 
@@ -168,7 +168,7 @@ function GroupPending() {
   )
 }
 
-export default function PendingPage() {
+function PendingContent() {
   const searchParams = useSearchParams()
   const type = searchParams.get("type")
   const referenceNumber = searchParams.get("ref")
@@ -178,4 +178,12 @@ export default function PendingPage() {
   }
 
   return <GroupPending />
+}
+
+export default function PendingPage() {
+  return (
+    <Suspense fallback={null}>
+      <PendingContent />
+    </Suspense>
+  )
 }

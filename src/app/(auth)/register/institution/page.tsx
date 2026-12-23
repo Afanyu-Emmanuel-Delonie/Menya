@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { Suspense, useEffect, useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { useRouter, useSearchParams } from "next/navigation"
@@ -24,7 +24,7 @@ import { ReviewStep } from "./review-step"
 
 const STEP_LABELS = ["Start", "Organisation", "Admin", "Documents", "Data", "Review"]
 
-export default function RegisterInstitutionPage() {
+function RegisterInstitutionContent() {
   const router = useRouter()
   const searchParams = useSearchParams()
   const [loaded, setLoaded] = useState(false)
@@ -175,5 +175,13 @@ export default function RegisterInstitutionPage() {
         </button>
       </div>
     </div>
+  )
+}
+
+export default function RegisterInstitutionPage() {
+  return (
+    <Suspense fallback={null}>
+      <RegisterInstitutionContent />
+    </Suspense>
   )
 }
