@@ -1,0 +1,32 @@
+{
+  "admin": {
+    "dashboard": "view",
+    "models": "edit",
+    "institutions": "edit",
+    "data_apis": "edit",
+    "alerts_incidents": "edit",
+    "consent_analytics": "view",
+    "audit_logs": "view",
+    "settings": "view"
+  },
+  "analyst": {
+    "dashboard": "view",
+    "models": "view",
+    "institutions": "view",
+    "data_apis": "view",
+    "alerts_incidents": "view",
+    "consent_analytics": "edit",
+    "audit_logs": "view",
+    "settings": "none"
+  },
+  "support": {
+    "dashboard": "view",
+    "models": "none",
+    "institutions": "view",
+    "data_apis": "none",
+    "alerts_incidents": "edit",
+    "consent_analytics": "none",
+    "audit_logs": "none",
+    "settings": "none"
+  }
+}

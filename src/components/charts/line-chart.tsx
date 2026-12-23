@@ -24,12 +24,14 @@ const chartConfig = {
 export function LineChart({
   data,
   valueFormatter = (v: number) => v.toLocaleString(),
+  className = "h-[240px] w-full",
 }: {
   data: LineChartDatum[]
   valueFormatter?: (value: number) => string
+  className?: string
 }) {
   return (
-    <ChartContainer config={chartConfig} className="h-[240px] w-full">
+    <ChartContainer config={chartConfig} className={className}>
       <AreaChart data={data} margin={{ top: 8, right: 8, left: -8, bottom: 0 }}>
         <defs>
           <linearGradient id="fillValue" x1="0" y1="0" x2="0" y2="1">

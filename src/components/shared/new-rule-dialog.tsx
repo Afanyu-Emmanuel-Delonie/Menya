@@ -35,6 +35,7 @@ const formSchema = z.object({
   metric: z.string().min(2, "Describe the metric"),
   operator: z.enum(["above", "below"], "Choose a comparison"),
   threshold: z.number("Enter a threshold"),
+  duration: z.number("Enter a duration").min(1, "Enter a duration"),
   severity: z.enum(["critical", "warning", "info"], "Choose a severity"),
   channels: z.array(z.enum(["in-app", "email"])).min(1, "Choose at least one channel"),
 })
@@ -58,6 +59,7 @@ export function NewRuleDialog() {
       metric: "",
       operator: "above",
       threshold: 0,
+      duration: 15,
       severity: "warning",
       channels: ["in-app"],
     },
@@ -91,7 +93,7 @@ export function NewRuleDialog() {
 
   const preview = `Alert me when ${values.metric || "a metric"} is ${values.operator} ${
     values.threshold || 0
-  }`
+  } for ${values.duration || 0} minute${(values.duration || 0) === 1 ? "" : "s"}`
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
@@ -189,6 +191,21 @@ export function NewRuleDialog() {
                 aria-invalid={!!errors.threshold}
               />
             </div>
+          </div>
+
+          <div className="flex flex-col gap-1.5">
+            <Label htmlFor="duration">Duration (minutes)</Label>
+            <Input
+              id="duration"
+              type="number"
+              min={1}
+              step="1"
+              {...register("duration", { valueAsNumber: true })}
+              aria-invalid={!!errors.duration}
+            />
+            {errors.duration ? (
+              <p className="text-xs text-destructive">{errors.duration.message}</p>
+            ) : null}
           </div>
 
           <div className="flex flex-col gap-1.5">

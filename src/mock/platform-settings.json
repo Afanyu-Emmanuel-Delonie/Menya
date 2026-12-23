@@ -1,0 +1,14 @@
+{
+  "general": {
+    "platformName": "Menya",
+    "supportEmail": "support@menya.io",
+    "timezone": "Africa/Kigali",
+    "dataRetentionMonths": 24,
+    "maintenanceMode": false
+  },
+  "security": {
+    "requireTwoFactor": true,
+    "sessionTimeoutMinutes": 30,
+    "auditLogRetentionDays": 365
+  }
+}

@@ -178,7 +178,7 @@ export async function createAlertRule(input: NewAlertRuleInput): Promise<AlertRu
     id: `rule-${nextRuleId++}`,
     name: `${categoryLabel} ${input.operator} ${input.threshold}`,
     category: input.category,
-    condition: `Alert me when ${input.metric} is ${input.operator} ${input.threshold}`,
+    condition: `Alert me when ${input.metric} is ${input.operator} ${input.threshold} for ${input.duration} minute${input.duration === 1 ? "" : "s"}`,
     severity: input.severity,
     enabled: true,
     channels: input.channels,

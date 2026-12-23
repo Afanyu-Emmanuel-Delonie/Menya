@@ -1,0 +1,36 @@
+{
+  "reasons": [
+    { "reason": "Switched to another provider", "count": 86, "category": "neutral", "trendPct": -4 },
+    { "reason": "No longer needs the service", "count": 61, "category": "neutral", "trendPct": 2 },
+    { "reason": "Privacy concern", "count": 47, "category": "risk", "trendPct": 18 },
+    { "reason": "Confused by what was shared", "count": 29, "category": "risk", "trendPct": 9 },
+    { "reason": "Data misuse concern", "count": 12, "category": "risk", "trendPct": 33 },
+    { "reason": "Other", "count": 15, "category": "neutral", "trendPct": -6 }
+  ],
+  "hotspots": [
+    {
+      "institutionName": "Inkingi SACCO",
+      "institutionLink": "/admin/institutions/inkingi-sacco",
+      "scope": "transaction_history",
+      "withdrawalsLast30d": 212,
+      "changeVsPriorPct": 340,
+      "note": "Spike follows the institution's suspension on 02 Nov — consents were revoked platform-side."
+    },
+    {
+      "institutionName": "Umurenge SACCO Huye",
+      "institutionLink": "/admin/institutions/umurenge-sacco-huye",
+      "scope": "credit_score",
+      "withdrawalsLast30d": 34,
+      "changeVsPriorPct": 62,
+      "note": "Withdrawals on credit score access are rising faster than the institution's other scopes."
+    },
+    {
+      "institutionName": "I&M Bank Rwanda",
+      "institutionLink": "/admin/institutions/im-bank-rwanda",
+      "scope": "identity_verification",
+      "withdrawalsLast30d": 21,
+      "changeVsPriorPct": 40,
+      "note": "Tracks with the institution's degraded API status over the same window."
+    }
+  ]
+}

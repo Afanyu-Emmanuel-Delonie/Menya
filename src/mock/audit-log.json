@@ -1,0 +1,650 @@
+[
+  {
+    "id": "log-1",
+    "time": "16 Nov 2026, 14:10",
+    "admin": "Kwame Asante",
+    "action": "Moved scoring model v3.6 to shadow mode",
+    "area": "Models",
+    "result": "Shadow",
+    "resultTone": "neutral"
+  },
+  {
+    "id": "log-2",
+    "time": "16 Nov 2026, 12:58",
+    "admin": "Kwame Asante",
+    "action": "Resolved an alert on Equity Bank Rwanda",
+    "area": "Alerts & Incidents",
+    "result": "Resolved",
+    "resultTone": "positive"
+  },
+  {
+    "id": "log-3",
+    "time": "16 Nov 2026, 11:55",
+    "admin": "Amara Diallo",
+    "action": "Onboarded I&M Bank Rwanda as a new institution",
+    "area": "Institutions",
+    "result": "Active",
+    "resultTone": "positive"
+  },
+  {
+    "id": "log-4",
+    "time": "16 Nov 2026, 08:22",
+    "admin": "System",
+    "action": "Rotated API key for I&M Bank Rwanda",
+    "area": "Data & APIs",
+    "result": "Rotated",
+    "resultTone": "positive"
+  },
+  {
+    "id": "log-5",
+    "time": "16 Nov 2026, 06:02",
+    "admin": "Fatima Nkosi",
+    "action": "Reviewed an expiring consent batch for Zigama CSS",
+    "area": "Consent Analytics",
+    "result": "Reviewed",
+    "resultTone": "neutral"
+  },
+  {
+    "id": "log-6",
+    "time": "16 Nov 2026, 02:10",
+    "admin": "System",
+    "action": "Declared an incident involving Bank of Kigali",
+    "area": "Alerts & Incidents",
+    "result": "Declared",
+    "resultTone": "negative"
+  },
+  {
+    "id": "log-7",
+    "time": "16 Nov 2026, 00:32",
+    "admin": "Kwame Asante",
+    "action": "Suspended Abadacogora Group pending a compliance review",
+    "area": "Institutions",
+    "result": "Suspended",
+    "resultTone": "negative"
+  },
+  {
+    "id": "log-8",
+    "time": "15 Nov 2026, 22:29",
+    "admin": "Amara Diallo",
+    "action": "Granted super admin access to a new teammate",
+    "area": "Users",
+    "result": "Granted",
+    "resultTone": "positive"
+  },
+  {
+    "id": "log-9",
+    "time": "15 Nov 2026, 21:40",
+    "admin": "Amara Diallo",
+    "action": "Granted super admin access to a new teammate",
+    "area": "Users",
+    "result": "Granted",
+    "resultTone": "positive"
+  },
+  {
+    "id": "log-10",
+    "time": "15 Nov 2026, 18:50",
+    "admin": "Amara Diallo",
+    "action": "Granted super admin access to a new teammate",
+    "area": "Users",
+    "result": "Granted",
+    "resultTone": "positive"
+  },
+  {
+    "id": "log-11",
+    "time": "15 Nov 2026, 16:34",
+    "admin": "Fatima Nkosi",
+    "action": "Declared an incident involving Twiyubake Group",
+    "area": "Alerts & Incidents",
+    "result": "Declared",
+    "resultTone": "negative"
+  },
+  {
+    "id": "log-12",
+    "time": "15 Nov 2026, 12:42",
+    "admin": "Fatima Nkosi",
+    "action": "Acknowledged an alert on Zigama CSS",
+    "area": "Alerts & Incidents",
+    "result": "Acknowledged",
+    "resultTone": "neutral"
+  },
+  {
+    "id": "log-13",
+    "time": "15 Nov 2026, 10:22",
+    "admin": "Kwame Asante",
+    "action": "Reviewed an expiring consent batch for Twiyubake Group",
+    "area": "Consent Analytics",
+    "result": "Reviewed",
+    "resultTone": "neutral"
+  },
+  {
+    "id": "log-14",
+    "time": "15 Nov 2026, 07:20",
+    "admin": "System",
+    "action": "Resolved an alert on Bank of Kigali",
+    "area": "Alerts & Incidents",
+    "result": "Resolved",
+    "resultTone": "positive"
+  },
+  {
+    "id": "log-15",
+    "time": "15 Nov 2026, 03:33",
+    "admin": "Fatima Nkosi",
+    "action": "Flagged a withdrawal spike at Inkingi SACCO",
+    "area": "Consent Analytics",
+    "result": "Flagged",
+    "resultTone": "negative"
+  },
+  {
+    "id": "log-16",
+    "time": "14 Nov 2026, 23:35",
+    "admin": "System",
+    "action": "Retried a failed upload for Twiyubake Group",
+    "area": "Data & APIs",
+    "result": "Retried",
+    "resultTone": "neutral"
+  },
+  {
+    "id": "log-17",
+    "time": "14 Nov 2026, 20:58",
+    "admin": "Amara Diallo",
+    "action": "Flagged a withdrawal spike at Zigama CSS",
+    "area": "Consent Analytics",
+    "result": "Flagged",
+    "resultTone": "negative"
+  },
+  {
+    "id": "log-18",
+    "time": "14 Nov 2026, 19:11",
+    "admin": "Fatima Nkosi",
+    "action": "Revoked API key for Abadacogora Group",
+    "area": "Data & APIs",
+    "result": "Revoked",
+    "resultTone": "negative"
+  },
+  {
+    "id": "log-19",
+    "time": "14 Nov 2026, 16:37",
+    "admin": "Fatima Nkosi",
+    "action": "Resolved an incident involving I&M Bank Rwanda",
+    "area": "Alerts & Incidents",
+    "result": "Resolved",
+    "resultTone": "positive"
+  },
+  {
+    "id": "log-20",
+    "time": "14 Nov 2026, 13:10",
+    "admin": "System",
+    "action": "Rotated API key for Zigama CSS",
+    "area": "Data & APIs",
+    "result": "Rotated",
+    "resultTone": "positive"
+  },
+  {
+    "id": "log-21",
+    "time": "14 Nov 2026, 12:11",
+    "admin": "System",
+    "action": "Retried a failed upload for Equity Bank Rwanda",
+    "area": "Data & APIs",
+    "result": "Retried",
+    "resultTone": "neutral"
+  },
+  {
+    "id": "log-22",
+    "time": "14 Nov 2026, 11:51",
+    "admin": "System",
+    "action": "Rotated API key for Twiyubake Group",
+    "area": "Data & APIs",
+    "result": "Rotated",
+    "resultTone": "positive"
+  },
+  {
+    "id": "log-23",
+    "time": "14 Nov 2026, 07:55",
+    "admin": "Kwame Asante",
+    "action": "Moved scoring model v1.3 to shadow mode",
+    "area": "Models",
+    "result": "Shadow",
+    "resultTone": "neutral"
+  },
+  {
+    "id": "log-24",
+    "time": "14 Nov 2026, 06:16",
+    "admin": "Kwame Asante",
+    "action": "Reviewed an expiring consent batch for Zigama CSS",
+    "area": "Consent Analytics",
+    "result": "Reviewed",
+    "resultTone": "neutral"
+  },
+  {
+    "id": "log-25",
+    "time": "14 Nov 2026, 03:53",
+    "admin": "System",
+    "action": "Retried a failed upload for Bank of Kigali",
+    "area": "Data & APIs",
+    "result": "Retried",
+    "resultTone": "neutral"
+  },
+  {
+    "id": "log-26",
+    "time": "14 Nov 2026, 02:38",
+    "admin": "Fatima Nkosi",
+    "action": "Flagged a withdrawal spike at Umurenge SACCO Huye",
+    "area": "Consent Analytics",
+    "result": "Flagged",
+    "resultTone": "negative"
+  },
+  {
+    "id": "log-27",
+    "time": "14 Nov 2026, 01:23",
+    "admin": "Kwame Asante",
+    "action": "Onboarded Umurenge SACCO Huye as a new institution",
+    "area": "Institutions",
+    "result": "Active",
+    "resultTone": "positive"
+  },
+  {
+    "id": "log-28",
+    "time": "13 Nov 2026, 23:28",
+    "admin": "Fatima Nkosi",
+    "action": "Created a new alert rule for API error rate",
+    "area": "Data & APIs",
+    "result": "Created",
+    "resultTone": "positive"
+  },
+  {
+    "id": "log-29",
+    "time": "13 Nov 2026, 20:03",
+    "admin": "Kwame Asante",
+    "action": "Reinstated Access to Finance Rwanda after review",
+    "area": "Institutions",
+    "result": "Active",
+    "resultTone": "positive"
+  },
+  {
+    "id": "log-30",
+    "time": "13 Nov 2026, 19:08",
+    "admin": "Amara Diallo",
+    "action": "Changed an incident status to monitoring",
+    "area": "Alerts & Incidents",
+    "result": "Monitoring",
+    "resultTone": "neutral"
+  },
+  {
+    "id": "log-31",
+    "time": "13 Nov 2026, 18:29",
+    "admin": "Amara Diallo",
+    "action": "Changed an incident status to monitoring",
+    "area": "Alerts & Incidents",
+    "result": "Monitoring",
+    "resultTone": "neutral"
+  },
+  {
+    "id": "log-32",
+    "time": "13 Nov 2026, 15:31",
+    "admin": "System",
+    "action": "Granted super admin access to a new teammate",
+    "area": "Users",
+    "result": "Granted",
+    "resultTone": "positive"
+  },
+  {
+    "id": "log-33",
+    "time": "13 Nov 2026, 11:36",
+    "admin": "System",
+    "action": "Retried a failed upload for Abadacogora Group",
+    "area": "Data & APIs",
+    "result": "Retried",
+    "resultTone": "neutral"
+  },
+  {
+    "id": "log-34",
+    "time": "13 Nov 2026, 08:29",
+    "admin": "Fatima Nkosi",
+    "action": "Declared an incident involving Zigama CSS",
+    "area": "Alerts & Incidents",
+    "result": "Declared",
+    "resultTone": "negative"
+  },
+  {
+    "id": "log-35",
+    "time": "13 Nov 2026, 06:23",
+    "admin": "Fatima Nkosi",
+    "action": "Retired scoring model v3.4",
+    "area": "Models",
+    "result": "Retired",
+    "resultTone": "neutral"
+  },
+  {
+    "id": "log-36",
+    "time": "13 Nov 2026, 02:34",
+    "admin": "System",
+    "action": "Rotated API key for Zigama CSS",
+    "area": "Data & APIs",
+    "result": "Rotated",
+    "resultTone": "positive"
+  },
+  {
+    "id": "log-37",
+    "time": "13 Nov 2026, 00:48",
+    "admin": "Kwame Asante",
+    "action": "Granted super admin access to a new teammate",
+    "area": "Users",
+    "result": "Granted",
+    "resultTone": "positive"
+  },
+  {
+    "id": "log-38",
+    "time": "12 Nov 2026, 21:05",
+    "admin": "Fatima Nkosi",
+    "action": "Changed an incident status to monitoring",
+    "area": "Alerts & Incidents",
+    "result": "Monitoring",
+    "resultTone": "neutral"
+  },
+  {
+    "id": "log-39",
+    "time": "12 Nov 2026, 20:45",
+    "admin": "System",
+    "action": "Rotated API key for Bank of Kigali",
+    "area": "Data & APIs",
+    "result": "Rotated",
+    "resultTone": "positive"
+  },
+  {
+    "id": "log-40",
+    "time": "12 Nov 2026, 17:05",
+    "admin": "System",
+    "action": "Retried a failed upload for Abadacogora Group",
+    "area": "Data & APIs",
+    "result": "Retried",
+    "resultTone": "neutral"
+  },
+  {
+    "id": "log-41",
+    "time": "12 Nov 2026, 14:07",
+    "admin": "System",
+    "action": "Moved scoring model v2.8 to shadow mode",
+    "area": "Models",
+    "result": "Shadow",
+    "resultTone": "neutral"
+  },
+  {
+    "id": "log-42",
+    "time": "12 Nov 2026, 12:24",
+    "admin": "System",
+    "action": "Reviewed an expiring consent batch for Umurenge SACCO Huye",
+    "area": "Consent Analytics",
+    "result": "Reviewed",
+    "resultTone": "neutral"
+  },
+  {
+    "id": "log-43",
+    "time": "12 Nov 2026, 10:18",
+    "admin": "Fatima Nkosi",
+    "action": "Suspended Abadacogora Group pending a compliance review",
+    "area": "Institutions",
+    "result": "Suspended",
+    "resultTone": "negative"
+  },
+  {
+    "id": "log-44",
+    "time": "12 Nov 2026, 06:55",
+    "admin": "Fatima Nkosi",
+    "action": "Approved scoring model v1.6 for rollout",
+    "area": "Models",
+    "result": "Success",
+    "resultTone": "positive"
+  },
+  {
+    "id": "log-45",
+    "time": "12 Nov 2026, 04:14",
+    "admin": "Amara Diallo",
+    "action": "Created a new alert rule for API error rate",
+    "area": "Data & APIs",
+    "result": "Created",
+    "resultTone": "positive"
+  },
+  {
+    "id": "log-46",
+    "time": "12 Nov 2026, 02:01",
+    "admin": "System",
+    "action": "Moved scoring model v2.3 to shadow mode",
+    "area": "Models",
+    "result": "Shadow",
+    "resultTone": "neutral"
+  },
+  {
+    "id": "log-47",
+    "time": "11 Nov 2026, 22:58",
+    "admin": "System",
+    "action": "Rotated API key for Twiyubake Group",
+    "area": "Data & APIs",
+    "result": "Rotated",
+    "resultTone": "positive"
+  },
+  {
+    "id": "log-48",
+    "time": "11 Nov 2026, 22:32",
+    "admin": "Fatima Nkosi",
+    "action": "Approved scoring model v3.8 for rollout",
+    "area": "Models",
+    "result": "Success",
+    "resultTone": "positive"
+  },
+  {
+    "id": "log-49",
+    "time": "11 Nov 2026, 21:35",
+    "admin": "Amara Diallo",
+    "action": "Acknowledged an alert on Abadacogora Group",
+    "area": "Alerts & Incidents",
+    "result": "Acknowledged",
+    "resultTone": "neutral"
+  },
+  {
+    "id": "log-50",
+    "time": "11 Nov 2026, 19:10",
+    "admin": "System",
+    "action": "Onboarded I&M Bank Rwanda as a new institution",
+    "area": "Institutions",
+    "result": "Active",
+    "resultTone": "positive"
+  },
+  {
+    "id": "log-51",
+    "time": "11 Nov 2026, 17:48",
+    "admin": "Fatima Nkosi",
+    "action": "Created a new alert rule for API error rate",
+    "area": "Data & APIs",
+    "result": "Created",
+    "resultTone": "positive"
+  },
+  {
+    "id": "log-52",
+    "time": "11 Nov 2026, 14:18",
+    "admin": "Kwame Asante",
+    "action": "Declared an incident involving Umurenge SACCO Nyarugenge",
+    "area": "Alerts & Incidents",
+    "result": "Declared",
+    "resultTone": "negative"
+  },
+  {
+    "id": "log-53",
+    "time": "11 Nov 2026, 12:46",
+    "admin": "Fatima Nkosi",
+    "action": "Revoked API key for Inkingi SACCO",
+    "area": "Data & APIs",
+    "result": "Revoked",
+    "resultTone": "negative"
+  },
+  {
+    "id": "log-54",
+    "time": "11 Nov 2026, 11:33",
+    "admin": "Amara Diallo",
+    "action": "Resolved an incident involving Umurenge SACCO Nyarugenge",
+    "area": "Alerts & Incidents",
+    "result": "Resolved",
+    "resultTone": "positive"
+  },
+  {
+    "id": "log-55",
+    "time": "11 Nov 2026, 09:12",
+    "admin": "Fatima Nkosi",
+    "action": "Acknowledged an alert on Bank of Kigali",
+    "area": "Alerts & Incidents",
+    "result": "Acknowledged",
+    "resultTone": "neutral"
+  },
+  {
+    "id": "log-56",
+    "time": "11 Nov 2026, 06:16",
+    "admin": "System",
+    "action": "Acknowledged an alert on Access to Finance Rwanda",
+    "area": "Alerts & Incidents",
+    "result": "Acknowledged",
+    "resultTone": "neutral"
+  },
+  {
+    "id": "log-57",
+    "time": "11 Nov 2026, 03:09",
+    "admin": "Fatima Nkosi",
+    "action": "Suspended I&M Bank Rwanda pending a compliance review",
+    "area": "Institutions",
+    "result": "Suspended",
+    "resultTone": "negative"
+  },
+  {
+    "id": "log-58",
+    "time": "11 Nov 2026, 00:52",
+    "admin": "System",
+    "action": "Granted super admin access to a new teammate",
+    "area": "Users",
+    "result": "Granted",
+    "resultTone": "positive"
+  },
+  {
+    "id": "log-59",
+    "time": "10 Nov 2026, 21:58",
+    "admin": "Amara Diallo",
+    "action": "Reviewed an expiring consent batch for Umurenge SACCO Huye",
+    "area": "Consent Analytics",
+    "result": "Reviewed",
+    "resultTone": "neutral"
+  },
+  {
+    "id": "log-60",
+    "time": "10 Nov 2026, 19:41",
+    "admin": "Amara Diallo",
+    "action": "Granted super admin access to a new teammate",
+    "area": "Users",
+    "result": "Granted",
+    "resultTone": "positive"
+  },
+  {
+    "id": "log-61",
+    "time": "10 Nov 2026, 17:02",
+    "admin": "Fatima Nkosi",
+    "action": "Retired scoring model v2.4",
+    "area": "Models",
+    "result": "Retired",
+    "resultTone": "neutral"
+  },
+  {
+    "id": "log-62",
+    "time": "10 Nov 2026, 14:36",
+    "admin": "Kwame Asante",
+    "action": "Reviewed an expiring consent batch for Inkingi SACCO",
+    "area": "Consent Analytics",
+    "result": "Reviewed",
+    "resultTone": "neutral"
+  },
+  {
+    "id": "log-63",
+    "time": "10 Nov 2026, 11:48",
+    "admin": "Kwame Asante",
+    "action": "Reviewed an expiring consent batch for Twiyubake Group",
+    "area": "Consent Analytics",
+    "result": "Reviewed",
+    "resultTone": "neutral"
+  },
+  {
+    "id": "log-64",
+    "time": "10 Nov 2026, 10:55",
+    "admin": "System",
+    "action": "Retried a failed upload for Access to Finance Rwanda",
+    "area": "Data & APIs",
+    "result": "Retried",
+    "resultTone": "neutral"
+  },
+  {
+    "id": "log-65",
+    "time": "10 Nov 2026, 10:27",
+    "admin": "System",
+    "action": "Resolved an incident involving I&M Bank Rwanda",
+    "area": "Alerts & Incidents",
+    "result": "Resolved",
+    "resultTone": "positive"
+  },
+  {
+    "id": "log-66",
+    "time": "10 Nov 2026, 08:56",
+    "admin": "Fatima Nkosi",
+    "action": "Resolved an incident involving Equity Bank Rwanda",
+    "area": "Alerts & Incidents",
+    "result": "Resolved",
+    "resultTone": "positive"
+  },
+  {
+    "id": "log-67",
+    "time": "10 Nov 2026, 08:16",
+    "admin": "System",
+    "action": "Rotated API key for Bank of Kigali",
+    "area": "Data & APIs",
+    "result": "Rotated",
+    "resultTone": "positive"
+  },
+  {
+    "id": "log-68",
+    "time": "10 Nov 2026, 05:19",
+    "admin": "Kwame Asante",
+    "action": "Approved scoring model v3.4 for rollout",
+    "area": "Models",
+    "result": "Success",
+    "resultTone": "positive"
+  },
+  {
+    "id": "log-69",
+    "time": "10 Nov 2026, 02:10",
+    "admin": "System",
+    "action": "Retried a failed upload for Abadacogora Group",
+    "area": "Data & APIs",
+    "result": "Retried",
+    "resultTone": "neutral"
+  },
+  {
+    "id": "log-70",
+    "time": "09 Nov 2026, 23:52",
+    "admin": "System",
+    "action": "Resolved an incident involving I&M Bank Rwanda",
+    "area": "Alerts & Incidents",
+    "result": "Resolved",
+    "resultTone": "positive"
+  },
+  {
+    "id": "log-71",
+    "time": "09 Nov 2026, 22:05",
+    "admin": "System",
+    "action": "Revoked API key for Umurenge SACCO Nyarugenge",
+    "area": "Data & APIs",
+    "result": "Revoked",
+    "resultTone": "negative"
+  },
+  {
+    "id": "log-72",
+    "time": "09 Nov 2026, 20:32",
+    "admin": "Amara Diallo",
+    "action": "Granted super admin access to a new teammate",
+    "area": "Users",
+    "result": "Granted",
+    "resultTone": "positive"
+  }
+]

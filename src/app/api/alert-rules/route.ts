@@ -16,6 +16,7 @@ export async function POST(request: Request) {
     !body.metric ||
     !body.operator ||
     body.threshold === undefined ||
+    !body.duration ||
     !body.severity ||
     !body.channels?.length
   ) {

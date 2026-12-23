@@ -1,3 +1,5 @@
+import auditLogJson from "@/mock/audit-log.json"
+
 export type AuditLogEntry = {
   id: string
   time: string
@@ -8,7 +10,7 @@ export type AuditLogEntry = {
   resultTone: "positive" | "negative" | "neutral"
 }
 
-const auditLog: AuditLogEntry[] = []
+const auditLog: AuditLogEntry[] = auditLogJson as AuditLogEntry[]
 
 export function appendAuditLogEntry(entry: Omit<AuditLogEntry, "id" | "time">): AuditLogEntry {
   const record: AuditLogEntry = {
