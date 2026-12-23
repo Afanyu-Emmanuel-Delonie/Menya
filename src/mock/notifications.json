@@ -1,0 +1,74 @@
+[
+  {
+    "id": "notif-1",
+    "title": "Score drift flagged on Repayment Risk v1.8",
+    "description": "Accuracy moved outside its expected range — worth a look before it affects live scoring.",
+    "category": "model",
+    "read": false,
+    "time": "16 Nov 2026, 08:40",
+    "href": "/admin/models/repayment-risk"
+  },
+  {
+    "id": "notif-2",
+    "title": "Kivu SACCO upload failed",
+    "description": "Last night's data upload didn't complete. Members scored today may be out of date.",
+    "category": "data_apis",
+    "read": false,
+    "time": "16 Nov 2026, 07:05",
+    "href": "/admin/data-apis?tab=feeds"
+  },
+  {
+    "id": "notif-3",
+    "title": "Jean Bosco Habimana accepted their invite",
+    "description": "They can now sign in with Support access.",
+    "category": "staff",
+    "read": false,
+    "time": "15 Nov 2026, 18:22",
+    "href": "/admin/settings?tab=team"
+  },
+  {
+    "id": "notif-4",
+    "title": "Consent withdrawals spiked at Umoja Savings Group",
+    "description": "Withdrawals are 3x the weekly average — may be worth a check-in with the group.",
+    "category": "consent",
+    "read": false,
+    "time": "15 Nov 2026, 14:10",
+    "href": "/admin/consent-analytics"
+  },
+  {
+    "id": "notif-5",
+    "title": "New institution pending approval",
+    "description": "Gasabo Microfinance applied to join as a SACCO.",
+    "category": "institution",
+    "read": true,
+    "time": "14 Nov 2026, 11:30",
+    "href": "/admin/institutions"
+  },
+  {
+    "id": "notif-6",
+    "title": "Inclusion Score v2.1 finished shadow evaluation",
+    "description": "Ready for your review before it goes live.",
+    "category": "model",
+    "read": true,
+    "time": "13 Nov 2026, 16:48",
+    "href": "/admin/models"
+  },
+  {
+    "id": "notif-7",
+    "title": "API key rotated for Amahoro Bank",
+    "description": "Their previous key was rotated after a routine security check.",
+    "category": "data_apis",
+    "read": true,
+    "time": "12 Nov 2026, 09:02",
+    "href": "/admin/data-apis?tab=keys"
+  },
+  {
+    "id": "notif-8",
+    "title": "Scheduled maintenance completed",
+    "description": "Platform maintenance finished with no issues reported.",
+    "category": "system",
+    "read": true,
+    "time": "10 Nov 2026, 02:15",
+    "href": "/admin/settings"
+  }
+]

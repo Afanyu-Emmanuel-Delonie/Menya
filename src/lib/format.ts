@@ -17,6 +17,10 @@ export function durationSince(start: string, end: string | null, now: Date): str
   return formatDurationMs(endMs - parseFeedTimestamp(start))
 }
 
+export function timeAgo(value: string, now: Date): string {
+  return `${durationSince(value, null, now)} ago`
+}
+
 function formatDurationMs(ms: number): string {
   const diffMin = Math.round(ms / 60000)
   if (diffMin < 60) return `${diffMin}m`

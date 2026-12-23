@@ -180,8 +180,9 @@ function Sidebar({
   }
 
   if (isMobile) {
+    const { style, ...restProps } = props as { style?: React.CSSProperties } & typeof props
     return (
-      <Sheet open={openMobile} onOpenChange={setOpenMobile} {...props}>
+      <Sheet open={openMobile} onOpenChange={setOpenMobile}>
         <SheetContent
           dir={dir}
           data-sidebar="sidebar"
@@ -190,10 +191,12 @@ function Sidebar({
           className="w-(--sidebar-width) bg-sidebar p-0 text-sidebar-foreground [&>button]:hidden"
           style={
             {
+              ...style,
               "--sidebar-width": SIDEBAR_WIDTH_MOBILE,
             } as React.CSSProperties
           }
           side={side}
+          {...restProps}
         >
           <SheetHeader className="sr-only">
             <SheetTitle>Sidebar</SheetTitle>

@@ -24,7 +24,7 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
         homeUrl="/admin/dashboard"
       />
       <SidebarInset>
-        <SiteHeader user={currentUser} hasAlerts />
+        <SiteHeader user={currentUser} />
         <div className="flex flex-1 flex-col gap-4 p-4 md:p-6">{children}</div>
       </SidebarInset>
     </SidebarProvider>

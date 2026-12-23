@@ -1,6 +1,6 @@
 "use client"
 
-import { useRouter } from "next/navigation"
+import { useState } from "react"
 import { toast } from "sonner"
 import {
   BellRing,
@@ -64,10 +64,18 @@ function LevelDot({ level }: { level: AccessLevel }) {
   return <span className={cn("inline-block size-1.5 rounded-full", option.dotClass)} />
 }
 
-export function RolePermissionsMatrix({ permissions }: { permissions: RolePermissions }) {
-  const router = useRouter()
+export function RolePermissionsMatrix({ permissions: initial }: { permissions: RolePermissions }) {
+  const [permissions, setPermissions] = useState(initial)
 
   async function handleChange(role: Exclude<StaffRole, "super_admin">, section: PlatformSection, level: AccessLevel) {
+    const previous = permissions[role][section]
+    if (previous === level) return
+
+    setPermissions((prev) => ({
+      ...prev,
+      [role]: { ...prev[role], [section]: level },
+    }))
+
     const response = await fetch("/api/role-permissions", {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
@@ -75,13 +83,16 @@ export function RolePermissionsMatrix({ permissions }: { permissions: RolePermis
     })
 
     if (!response.ok) {
+      setPermissions((prev) => ({
+        ...prev,
+        [role]: { ...prev[role], [section]: previous },
+      }))
       const data = await response.json().catch(() => null)
       toast.error(data?.error ?? "Something went wrong")
       return
     }
 
     toast.success(`${sectionConfig[section].label}: ${editableRoles.find((r) => r.value === role)?.label} set to "${levelOptions.find((o) => o.value === level)?.label}"`)
-    router.refresh()
   }
 
   return (
