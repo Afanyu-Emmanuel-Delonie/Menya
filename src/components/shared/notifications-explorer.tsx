@@ -1,7 +1,7 @@
 "use client"
 
 import { useMemo, useState } from "react"
-import { CheckCheck, Inbox } from "lucide-react"
+import { IconChecks, IconInbox } from "@tabler/icons-react"
 
 import { Button } from "@/components/ui/button"
 import {
@@ -93,7 +93,7 @@ export function NotificationsExplorer({ notifications: initial }: { notification
         </Button>
         {unreadCount > 0 ? (
           <Button variant="ghost" className="ml-auto h-10 text-primary" onClick={markAllRead}>
-            <CheckCheck />
+            <IconChecks />
             Mark all as read
           </Button>
         ) : null}
@@ -101,7 +101,7 @@ export function NotificationsExplorer({ notifications: initial }: { notification
 
       {sections.length === 0 ? (
         <EmptyState
-          icon={Inbox}
+          icon={IconInbox}
           title={onlyUnread ? "No unread notifications" : "No notifications"}
           description={
             onlyUnread ? "You're all caught up." : "Nothing matches these filters right now."

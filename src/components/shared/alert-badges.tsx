@@ -1,15 +1,4 @@
-import {
-  Cpu,
-  Database,
-  Info,
-  OctagonAlert,
-  Scale,
-  Shield,
-  ShieldCheck,
-  TriangleAlert,
-  Webhook,
-  type LucideIcon,
-} from "lucide-react"
+import { IconCpu, IconDatabase, IconInfoCircle, IconAlertOctagon, IconScale, IconShield, IconShieldCheck, IconAlertTriangle, IconWebhook, type TablerIcon } from "@tabler/icons-react"
 
 import { StatusBadge, type StatusTone } from "@/components/shared/status-badge"
 import type {
@@ -22,11 +11,11 @@ import type {
 
 export const severityConfig: Record<
   AlertSeverity,
-  { label: string; tone: StatusTone; icon: LucideIcon }
+  { label: string; tone: StatusTone; icon: TablerIcon }
 > = {
-  critical: { label: "Critical", tone: "negative", icon: OctagonAlert },
-  warning: { label: "Warning", tone: "warning", icon: TriangleAlert },
-  info: { label: "Info", tone: "info", icon: Info },
+  critical: { label: "Critical", tone: "negative", icon: IconAlertOctagon },
+  warning: { label: "Warning", tone: "warning", icon: IconAlertTriangle },
+  info: { label: "Info", tone: "info", icon: IconInfoCircle },
 }
 
 export function AlertSeverityBadge({ severity }: { severity: AlertSeverity }) {
@@ -56,13 +45,13 @@ export function AlertStatusBadge({ status }: { status: AlertStatus }) {
   return <StatusBadge label={config.label} tone={config.tone} />
 }
 
-const categoryConfig: Record<AlertCategory, { label: string; icon: LucideIcon }> = {
-  model: { label: "Model", icon: Cpu },
-  data_feed: { label: "Data feed", icon: Database },
-  api: { label: "API", icon: Webhook },
-  consent: { label: "Consent", icon: ShieldCheck },
-  fairness: { label: "Fairness", icon: Scale },
-  security: { label: "Security", icon: Shield },
+const categoryConfig: Record<AlertCategory, { label: string; icon: TablerIcon }> = {
+  model: { label: "Model", icon: IconCpu },
+  data_feed: { label: "Data feed", icon: IconDatabase },
+  api: { label: "API", icon: IconWebhook },
+  consent: { label: "Consent", icon: IconShieldCheck },
+  fairness: { label: "Fairness", icon: IconScale },
+  security: { label: "Security", icon: IconShield },
 }
 
 export function CategoryTag({ category }: { category: AlertCategory }) {

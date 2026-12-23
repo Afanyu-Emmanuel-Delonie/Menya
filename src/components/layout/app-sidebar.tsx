@@ -4,7 +4,7 @@ import * as React from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import Image from "next/image"
-import { LogOut } from "lucide-react"
+import { IconLogout } from "@tabler/icons-react"
 
 import {
   Sidebar,
@@ -121,7 +121,7 @@ export function AppSidebar({
               onClick={onSignOut}
               className="text-red-400 hover:text-red-300 hover:bg-red-500/10 py-5 px-3"
             >
-              <LogOut />
+              <IconLogout />
               <span>Log out</span>
             </SidebarMenuButton>
           </SidebarMenuItem>

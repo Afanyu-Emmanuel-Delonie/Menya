@@ -15,7 +15,7 @@ import {
 } from "@/components/ui/table"
 import { AlertSeverityBadge, CategoryTag } from "@/components/shared/alert-badges"
 import { EmptyState } from "@/components/shared/empty-state"
-import { ListFilter } from "lucide-react"
+import { IconFilter } from "@tabler/icons-react"
 import type { AlertRule } from "@/types/alert"
 
 export function AlertRulesTable({ rules }: { rules: AlertRule[] }) {
@@ -38,7 +38,7 @@ export function AlertRulesTable({ rules }: { rules: AlertRule[] }) {
   if (rules.length === 0) {
     return (
       <EmptyState
-        icon={ListFilter}
+        icon={IconFilter}
         title="No alert rules yet"
         description="Create a rule to start catching problems automatically."
       />

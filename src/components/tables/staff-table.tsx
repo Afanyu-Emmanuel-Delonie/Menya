@@ -9,7 +9,7 @@ import {
 } from "@/components/ui/table"
 import { RoleBadge, StaffStatusBadge } from "@/components/shared/role-badge"
 import { StaffRowActions } from "@/components/tables/staff-row-actions"
-import { Users } from "lucide-react"
+import { IconUsers } from "@tabler/icons-react"
 import { EmptyState } from "@/components/shared/empty-state"
 import type { StaffMember } from "@/types/staff"
 
@@ -17,7 +17,7 @@ export function StaffTable({ staff }: { staff: StaffMember[] }) {
   if (staff.length === 0) {
     return (
       <EmptyState
-        icon={Users}
+        icon={IconUsers}
         title="No staff yet"
         description="Invite teammates to give them access to the platform."
       />

@@ -38,6 +38,14 @@ export type ActivityEvent = {
   time: string
 }
 
+export type ApplicationRecord = {
+  id: string
+  name: string
+  amount: string
+  score: number
+  status: "pending" | "review" | "approved"
+}
+
 export type InstitutionDetail = Institution & {
   loansProposed: number
   avgInclusionScore: number
@@ -45,6 +53,7 @@ export type InstitutionDetail = Institution & {
   scoreDistribution: { bucket: string; count: number }[]
   consentHistory: ConsentMonth[]
   uploads: UploadRecord[]
+  applications: ApplicationRecord[]
   apiKeyMasked: string
   apiRequestsThisMonth: number
   apiErrorRate: number

@@ -1,6 +1,7 @@
 import institutionsJson from "@/mock/institutions.json"
 import type {
   ActivityEvent,
+  ApplicationRecord,
   ConsentMonth,
   Institution,
   InstitutionDetail,
@@ -68,9 +69,69 @@ function buildScoreDistribution(base: Institution, seed: number) {
   }))
 }
 
-function buildActivity(base: Institution): ActivityEvent[] {
+const APPLICANT_NAMES: Record<string, string[]> = {
+  bank: [
+    "Jean Mugisha", "Vestine Mukandayisenga", "Pascal Habimana",
+    "Claudine Ingabire", "Emmanuel Twagirayezu", "Aline Uwase",
+    "Eric Nshimiyimana", "Beatrice Nyirahabimana",
+  ],
+  sacco: [
+    "Immaculée Uwimana", "Théogène Nkurunziza", "Solange Mukamana",
+    "Fidèle Habimana", "Odette Nyiraneza", "Damascène Bizimana",
+    "Chantal Ingabire", "Innocent Niyonsenga",
+  ],
+  default: [
+    "Alice Uwase", "Robert Nkusi", "Marie Mukamana",
+    "Joseph Habimana", "Grace Ingabire", "Patrick Nshuti",
+  ],
+}
+
+const LOAN_AMOUNTS: Record<string, number[]> = {
+  bank: [200000, 350000, 500000, 750000, 1000000, 1200000, 1500000, 2000000],
+  sacco: [50000, 80000, 120000, 150000, 200000, 250000, 300000, 400000],
+  default: [30000, 50000, 75000, 100000, 150000],
+}
+
+function buildApplications(base: Institution, seed: number): ApplicationRecord[] {
+  if (base.status === "pending") return []
+  const kind = base.type === "bank" ? "bank" : base.type === "sacco" ? "sacco" : "default"
+  const names = APPLICANT_NAMES[kind]
+  const amounts = LOAN_AMOUNTS[kind]
+  const statuses = ["pending", "pending", "pending", "review", "approved"] as const
+  return Array.from({ length: 5 }).map((_, i) => ({
+    id: `${base.id}-app-${i + 1}`,
+    name: names[(seed + i * 3) % names.length],
+    amount: `RWF ${amounts[(seed + i * 7) % amounts.length].toLocaleString()}`,
+    score: 50 + ((seed + i * 11) % 45),
+    status: statuses[(seed + i) % statuses.length],
+  }))
+}
+
+const ACTIVITY_TEMPLATES: Record<string, { label: string; detail: string }[]> = {
+  bank: [
+    { label: "Loan approved", detail: "A high-score application was approved by a loan officer." },
+    { label: "New consent granted", detail: "A customer granted data sharing consent." },
+    { label: "Data upload completed", detail: "Core banking data synced successfully." },
+    { label: "Score refreshed", detail: "Customer credit scores updated from latest data." },
+  ],
+  sacco: [
+    { label: "Member scored", detail: "A new member's financial profile was scored." },
+    { label: "Consent request sent", detail: "Consent request dispatched to a member." },
+    { label: "Data upload completed", detail: "SACCO ledger data synced successfully." },
+    { label: "Loan disbursed", detail: "An approved loan was disbursed to a member." },
+  ],
+  default: [
+    { label: "Profile updated", detail: "A member profile was updated." },
+    { label: "Data synced", detail: "Latest records synced to the platform." },
+  ],
+}
+
+const ACTIVITY_TIMES = ["Just now", "5 min ago", "22 min ago", "1h ago", "3h ago", "Today, 09:14"]
+
+function buildActivity(base: Institution, seed: number): ActivityEvent[] {
+  const typeLabel = base.type === "bank" ? "Bank" : base.type === "sacco" ? "SACCO" : base.type.replace("_", " ")
   const events: ActivityEvent[] = [
-    { id: "joined", label: "Joined Menya", detail: `Onboarded as a ${base.type.replace("_", " ")}`, time: base.joinedAt },
+    { id: "joined", label: "Joined Menya", detail: `Onboarded as a ${typeLabel}`, time: base.joinedAt },
   ]
   if (base.status !== "pending") {
     events.push({ id: "approved", label: "Approved", detail: "Institution approved by platform admin", time: base.joinedAt })
@@ -85,6 +146,17 @@ function buildActivity(base: Institution): ActivityEvent[] {
   }
   if (base.status === "suspended") {
     events.push({ id: "suspended", label: "Suspended", detail: "Suspended pending a compliance review.", time: base.lastUpload })
+  }
+  if (base.status === "active") {
+    const kind = base.type === "bank" ? "bank" : base.type === "sacco" ? "sacco" : "default"
+    const templates = ACTIVITY_TEMPLATES[kind]
+    const recent = templates.map((t, i) => ({
+      id: `recent-${i}`,
+      label: t.label,
+      detail: t.detail,
+      time: ACTIVITY_TIMES[(seed + i) % ACTIVITY_TIMES.length],
+    }))
+    events.unshift(...recent)
   }
   return events
 }
@@ -110,7 +182,8 @@ export async function getInstitutionById(id: string): Promise<InstitutionDetail 
     apiKeyMasked: maskedApiKey(id, seed),
     apiRequestsThisMonth: base.status === "pending" ? 0 : 4000 + (seed % 90000),
     apiErrorRate: base.apiStatus === "healthy" ? 0.2 + (seed % 5) / 10 : base.apiStatus === "degraded" ? 3.5 + (seed % 5) / 2 : 100,
-    activity: buildActivity(base),
+    applications: buildApplications(base, seed),
+    activity: buildActivity(base, seed),
   }
 }
 

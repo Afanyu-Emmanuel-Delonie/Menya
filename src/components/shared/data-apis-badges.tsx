@@ -1,4 +1,4 @@
-import { Building2, Landmark, Smartphone, Users, type LucideIcon } from "lucide-react"
+import { IconBuildingCommunity, IconBuildingBank, IconDeviceMobile, IconUsers, type TablerIcon } from "@tabler/icons-react"
 
 import { StatusBadge, type StatusTone } from "@/components/shared/status-badge"
 import type {
@@ -19,11 +19,11 @@ export function FeedStatusBadge({ status }: { status: FeedStatus }) {
   return <StatusBadge label={config.label} tone={config.tone} />
 }
 
-const sourceConfig: Record<FeedSource, { label: string; icon: LucideIcon }> = {
-  core_banking: { label: "Core banking", icon: Landmark },
-  momo: { label: "MoMo", icon: Smartphone },
-  sacco_ledger: { label: "SACCO ledger", icon: Building2 },
-  group_records: { label: "Group records", icon: Users },
+const sourceConfig: Record<FeedSource, { label: string; icon: TablerIcon }> = {
+  core_banking: { label: "Core banking", icon: IconBuildingBank },
+  momo: { label: "MoMo", icon: IconDeviceMobile },
+  sacco_ledger: { label: "SACCO ledger", icon: IconBuildingCommunity },
+  group_records: { label: "Group records", icon: IconUsers },
 }
 
 export function FeedSourceTag({ source }: { source: FeedSource }) {

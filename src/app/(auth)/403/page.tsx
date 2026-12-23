@@ -1,7 +1,7 @@
 "use client"
 
 import Link from "next/link"
-import { Lock } from "lucide-react"
+import { IconLock } from "@tabler/icons-react"
 
 import { AuthShell } from "@/components/auth/auth-shell"
 import { Button } from "@/components/ui/button"
@@ -16,7 +16,7 @@ export default function ForbiddenPage() {
     <AuthShell title="This page isn't part of your account" subtitle="">
       <div className="flex flex-col items-center gap-4 text-center">
         <span className="flex size-14 items-center justify-center rounded-full bg-muted text-muted-foreground">
-          <Lock className="size-7" />
+          <IconLock className="size-7" />
         </span>
         <p className="text-sm text-muted-foreground">
           {user

@@ -5,7 +5,7 @@ import Link from "next/link"
 import { useRouter, useSearchParams } from "next/navigation"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useForm } from "react-hook-form"
-import { TimerOff, TriangleAlert, Users } from "lucide-react"
+import { IconHourglassOff, IconAlertTriangle, IconUsers } from "@tabler/icons-react"
 
 import { AuthShell } from "@/components/auth/auth-shell"
 import { Button } from "@/components/ui/button"
@@ -47,7 +47,7 @@ function PhoneStep({ code }: { code: string }) {
       <form onSubmit={handleSubmit(onSubmit)} noValidate className="flex flex-col gap-4">
         <div className="flex items-center gap-3 rounded-lg border border-border bg-muted/40 px-3 py-2.5">
           <span className="flex size-9 items-center justify-center rounded-full bg-kivu-100 text-kivu-700">
-            <Users className="size-4" />
+            <IconUsers className="size-4" />
           </span>
           <div className="flex flex-col">
             <span className="text-sm font-medium text-foreground">{demoGroupName}</span>
@@ -57,7 +57,7 @@ function PhoneStep({ code }: { code: string }) {
 
         {formError ? (
           <Alert variant="destructive" ref={errorRef} tabIndex={-1}>
-            <TriangleAlert />
+            <IconAlertTriangle />
             <AlertDescription>{formError}</AlertDescription>
           </Alert>
         ) : null}
@@ -146,7 +146,7 @@ export function JoinGroupForm({ code, expired }: { code: string; expired: boolea
       <AuthShell title="This invite code has expired" subtitle="">
         <div className="flex flex-col items-center gap-4 text-center">
           <span className="flex size-14 items-center justify-center rounded-full bg-muted text-muted-foreground">
-            <TimerOff className="size-7" />
+            <IconHourglassOff className="size-7" />
           </span>
           <p className="text-sm text-muted-foreground">Ask your group leader for a new invite code.</p>
           <Button render={<Link href="/login" />} variant="outline" className="h-11 w-full">

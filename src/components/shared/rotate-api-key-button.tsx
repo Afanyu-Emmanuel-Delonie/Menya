@@ -1,6 +1,6 @@
 "use client"
 
-import { KeyRound } from "lucide-react"
+import { IconKey } from "@tabler/icons-react"
 
 import { Button } from "@/components/ui/button"
 import { ConfirmDialog } from "@/components/shared/confirm-dialog"
@@ -25,7 +25,7 @@ export function RotateApiKeyButton({
   return (
     <>
       <Button variant="outline" className="h-10" onClick={() => setOpen(true)}>
-        <KeyRound />
+        <IconKey />
         Rotate key
       </Button>
       <ConfirmDialog

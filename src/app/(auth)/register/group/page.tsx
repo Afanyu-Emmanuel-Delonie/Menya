@@ -5,7 +5,7 @@ import Link from "next/link"
 import { useRouter, useSearchParams } from "next/navigation"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { Controller, useForm } from "react-hook-form"
-import { TriangleAlert } from "lucide-react"
+import { IconAlertTriangle } from "@tabler/icons-react"
 
 import { AuthShell } from "@/components/auth/auth-shell"
 import { Button } from "@/components/ui/button"
@@ -59,7 +59,7 @@ function PhoneStep() {
       <form onSubmit={handleSubmit(onSubmit)} noValidate className="flex flex-col gap-4">
         {formError ? (
           <Alert variant="destructive" ref={errorRef} tabIndex={-1}>
-            <TriangleAlert />
+            <IconAlertTriangle />
             <AlertDescription>{formError}</AlertDescription>
           </Alert>
         ) : null}

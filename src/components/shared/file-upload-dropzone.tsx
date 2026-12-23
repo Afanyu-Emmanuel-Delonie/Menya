@@ -1,7 +1,7 @@
 "use client"
 
 import { useId, useRef, useState } from "react"
-import { FileText, Upload, X } from "lucide-react"
+import { IconFileText, IconUpload, IconX } from "@tabler/icons-react"
 import { cn } from "cn"
 
 import { Button } from "@/components/ui/button"
@@ -89,7 +89,7 @@ export function FileUploadDropzone({
           (error ?? localError) && "border-destructive/50",
         )}
       >
-        <Upload className="size-5 text-muted-foreground" />
+        <IconUpload className="size-5 text-muted-foreground" />
         <p className="text-sm text-muted-foreground">
           Drag a file here, or{" "}
           <button
@@ -125,7 +125,7 @@ export function FileUploadDropzone({
               className="flex items-center justify-between gap-2 rounded-lg border px-3 py-2 text-sm"
             >
               <span className="flex min-w-0 items-center gap-2">
-                <FileText className="size-4 shrink-0 text-muted-foreground" />
+                <IconFileText className="size-4 shrink-0 text-muted-foreground" />
                 <span className="truncate">{file.name}</span>
                 <span className="shrink-0 font-mono text-xs text-muted-foreground tabular-nums">
                   {file.sizeLabel}
@@ -138,7 +138,7 @@ export function FileUploadDropzone({
                 aria-label={`Remove ${file.name}`}
                 onClick={() => removeFile(file.name)}
               >
-                <X className="size-4" />
+                <IconX className="size-4" />
               </Button>
             </li>
           ))}

@@ -1,0 +1,3 @@
+member_number,phone,transaction_date,amount,transaction_type,balance,description
+MEM001,+250788000001,16/11/2026,10000,savings_deposit,80000,Monthly savings
+MEM002,+250788000002,16/11/2026,5000,loan_repayment,0,Loan instalment

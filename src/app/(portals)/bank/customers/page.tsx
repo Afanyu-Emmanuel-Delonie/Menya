@@ -1,12 +1,11 @@
-import { Users } from "lucide-react"
-import { ComingSoonPage } from "@/components/shared/coming-soon-page"
+import { Suspense } from "react"
+
+import { CustomersPage } from "@/features/institution/pages/customers-page"
 
 export default function BankCustomersPage() {
   return (
-    <ComingSoonPage
-      title="Customers"
-      subtitle="Everyone who has shared their data with this bank."
-      icon={Users}
-    />
+    <Suspense fallback={null}>
+      <CustomersPage type="bank" />
+    </Suspense>
   )
 }

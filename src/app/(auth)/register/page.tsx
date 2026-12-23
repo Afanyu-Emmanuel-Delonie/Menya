@@ -3,7 +3,7 @@
 import Image from "next/image"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
-import { HeartHandshake, Landmark, LogIn, Users } from "lucide-react"
+import { IconHeartHandshake, IconBuildingBank, IconLogin, IconUsers } from "@tabler/icons-react"
 import { cn } from "cn"
 import { useState } from "react"
 
@@ -15,28 +15,28 @@ const options = [
   {
     key: "bank",
     href: "/register/institution?kind=bank",
-    icon: Landmark,
+    icon: IconBuildingBank,
     label: "Bank",
     description: "A commercial bank regulated by the National Bank of Rwanda.",
   },
   {
     key: "sacco",
     href: "/register/institution?kind=sacco",
-    icon: Users,
+    icon: IconUsers,
     label: "SACCO",
     description: "A Savings and Credit Cooperative registered with RCA.",
   },
   {
     key: "group",
     href: "/register/group",
-    icon: HeartHandshake,
+    icon: IconHeartHandshake,
     label: "Savings group",
     description: "Register a new informal savings group or VSLA.",
   },
   {
     key: "join",
     href: null,
-    icon: LogIn,
+    icon: IconLogin,
     label: "Join a savings group",
     description: "You have an invite code from your group leader.",
   },

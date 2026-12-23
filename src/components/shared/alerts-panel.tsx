@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { AlertTriangle, ArrowRight, OctagonAlert } from "lucide-react"
+import { IconAlertTriangle, IconArrowRight, IconAlertOctagon } from "@tabler/icons-react"
 import { cn } from "cn"
 
 export type Alert = {
@@ -13,13 +13,13 @@ export type Alert = {
 
 const severityConfig = {
   critical: {
-    icon: OctagonAlert,
+    icon: IconAlertOctagon,
     dot: "bg-destructive",
     badge: "bg-destructive/10 text-destructive",
     label: "Critical",
   },
   warning: {
-    icon: AlertTriangle,
+    icon: IconAlertTriangle,
     dot: "bg-warning",
     badge: "bg-warning/10 text-warning",
     label: "Warning",
@@ -72,7 +72,7 @@ export function AlertsPanel({
         className="mt-3 flex items-center gap-1.5 border-t border-border pt-3 text-xs font-medium text-primary hover:underline"
       >
         View all alerts
-        <ArrowRight className="size-3.5" />
+        <IconArrowRight className="size-3.5" />
       </Link>
     </div>
   )

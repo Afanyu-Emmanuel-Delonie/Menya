@@ -1,6 +1,6 @@
 import Link from "next/link"
 import { notFound } from "next/navigation"
-import { ArrowLeft, Clock } from "lucide-react"
+import { IconArrowLeft, IconClock } from "@tabler/icons-react"
 
 import { ChangeIncidentStatusDialog } from "@/components/shared/change-incident-status-dialog"
 import { IncidentSeverityBadge, IncidentStatusBadge, AlertSeverityBadge } from "@/components/shared/alert-badges"
@@ -32,7 +32,7 @@ export default async function IncidentDetailPage(
           href="/admin/alerts?tab=incidents"
           className="flex w-fit items-center gap-1 text-sm text-muted-foreground hover:text-foreground"
         >
-          <ArrowLeft className="size-3.5" />
+          <IconArrowLeft className="size-3.5" />
           Incidents
         </Link>
 
@@ -46,7 +46,7 @@ export default async function IncidentDetailPage(
             <div className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
               <span>{incident.owner}</span>
               <span>·</span>
-              <Clock className="size-3.5" />
+              <IconClock className="size-3.5" />
               <span className="font-mono tabular-nums">
                 {durationSince(incident.startedAt, incident.resolvedAt, NOW)}
               </span>

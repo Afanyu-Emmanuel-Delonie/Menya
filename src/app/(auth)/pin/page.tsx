@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react"
 import { useRouter } from "next/navigation"
-import { TriangleAlert } from "lucide-react"
+import { IconAlertTriangle } from "@tabler/icons-react"
 
 import { AuthShell } from "@/components/auth/auth-shell"
 import { Button } from "@/components/ui/button"
@@ -78,7 +78,7 @@ export default function PinPage() {
       <div className="flex flex-col gap-4">
         {error ? (
           <Alert variant="destructive" ref={errorRef} tabIndex={-1}>
-            <TriangleAlert />
+            <IconAlertTriangle />
             <AlertDescription>{error}</AlertDescription>
           </Alert>
         ) : null}

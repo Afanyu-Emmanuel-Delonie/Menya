@@ -5,7 +5,7 @@ import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useForm } from "react-hook-form"
-import { Eye, EyeOff, TriangleAlert } from "lucide-react"
+import { IconEye, IconEyeOff, IconAlertTriangle } from "@tabler/icons-react"
 
 import { AuthShell } from "@/components/auth/auth-shell"
 import { DemoAccountsPanel } from "@/components/auth/demo-accounts-panel"
@@ -80,7 +80,7 @@ export default function LoginPage() {
       <form onSubmit={handleSubmit(onSubmit)} noValidate className="flex flex-col gap-4">
         {formError ? (
           <Alert variant="destructive" ref={errorRef} tabIndex={-1}>
-            <TriangleAlert />
+            <IconAlertTriangle />
             <AlertDescription>{formError}</AlertDescription>
           </Alert>
         ) : null}
@@ -130,7 +130,7 @@ export default function LoginPage() {
               className="absolute top-1/2 right-3 -translate-y-1/2 text-muted-foreground hover:text-foreground"
               aria-label={showPassword ? "Hide password" : "Show password"}
             >
-              {showPassword ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
+              {showPassword ? <IconEyeOff className="size-4" /> : <IconEye className="size-4" />}
             </button>
           </div>
           {capsLockOn ? <p className="text-xs text-warning">Caps Lock is on</p> : null}

@@ -1,6 +1,6 @@
 import Link from "next/link"
 import { notFound } from "next/navigation"
-import { ArrowLeft, FlaskConical, Settings2 } from "lucide-react"
+import { IconArrowLeft, IconFlask, IconAdjustments } from "@tabler/icons-react"
 
 import { AlertsPanel } from "@/components/shared/alerts-panel"
 import { DriftFeaturesTable } from "@/components/shared/drift-features-table"
@@ -33,7 +33,7 @@ export default async function ModelDetailPage(props: PageProps<"/admin/models/[i
           href="/admin/models"
           className="flex w-fit items-center gap-1 text-sm text-muted-foreground hover:text-foreground"
         >
-          <ArrowLeft className="size-3.5" />
+          <IconArrowLeft className="size-3.5" />
           Models
         </Link>
         <div className="flex flex-wrap items-center gap-3">
@@ -56,7 +56,7 @@ export default async function ModelDetailPage(props: PageProps<"/admin/models/[i
         <TabsContent value="overview" className="flex flex-col gap-4 pt-4">
           {isShadow ? (
             <EmptyState
-              icon={FlaskConical}
+              icon={IconFlask}
               title="Running in shadow mode"
               description={`${model.name} is scoring traffic in the background but isn't live yet, so there's no performance history to show.`}
             />
@@ -78,7 +78,7 @@ export default async function ModelDetailPage(props: PageProps<"/admin/models/[i
               </div>
 
               <div className="flex items-center gap-2 rounded-xl border border-border bg-card p-4">
-                <Settings2 className="size-4 shrink-0 text-muted-foreground" />
+                <IconAdjustments className="size-4 shrink-0 text-muted-foreground" />
                 <div className="flex flex-col">
                   <span className="text-sm font-medium text-foreground">Alert threshold</span>
                   <span className="text-xs text-muted-foreground">
@@ -112,7 +112,7 @@ export default async function ModelDetailPage(props: PageProps<"/admin/models/[i
         <TabsContent value="drift" className="flex flex-col gap-4 pt-4">
           {model.driftFeatures.length === 0 ? (
             <EmptyState
-              icon={FlaskConical}
+              icon={IconFlask}
               title="No drift data yet"
               description="This model hasn't scored enough live traffic to compare against its training data."
             />
@@ -144,7 +144,7 @@ export default async function ModelDetailPage(props: PageProps<"/admin/models/[i
         <TabsContent value="fairness" className="flex flex-col gap-4 pt-4">
           {model.fairness.length === 0 ? (
             <EmptyState
-              icon={FlaskConical}
+              icon={IconFlask}
               title="No fairness data yet"
               description="Fairness checks run once this model is scoring consented member data."
             />

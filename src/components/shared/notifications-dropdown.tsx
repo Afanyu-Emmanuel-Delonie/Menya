@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react"
 import Link from "next/link"
-import { ArrowRight, Bell, CheckCheck } from "lucide-react"
+import { IconArrowRight, IconBell, IconChecks } from "@tabler/icons-react"
 
 import { Button } from "@/components/ui/button"
 import {
@@ -66,7 +66,7 @@ export function NotificationsDropdown({
           />
         }
       >
-        <Bell className="size-5" />
+        <IconBell className="size-5" />
         {unreadCount > 0 ? (
           <span className="absolute top-2 right-2 size-2 rounded-full bg-destructive ring-2 ring-background" />
         ) : null}
@@ -81,7 +81,7 @@ export function NotificationsDropdown({
               onClick={markAllRead}
               className="inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline"
             >
-              <CheckCheck className="size-3.5" />
+              <IconChecks className="size-3.5" />
               Mark all as read
             </button>
           ) : null}
@@ -89,7 +89,7 @@ export function NotificationsDropdown({
 
         {loaded && recent.length === 0 ? (
           <div className="p-3">
-            <EmptyState icon={Bell} title="No notifications" description="You're all caught up." />
+            <EmptyState icon={IconBell} title="No notifications" description="You're all caught up." />
           </div>
         ) : (
           <ScrollArea className="max-h-96">
@@ -111,7 +111,7 @@ export function NotificationsDropdown({
           className="flex items-center justify-center gap-1.5 border-t border-border px-3 py-2.5 text-xs font-medium text-primary hover:underline"
         >
           View all notifications
-          <ArrowRight className="size-3.5" />
+          <IconArrowRight className="size-3.5" />
         </Link>
       </DropdownMenuContent>
     </DropdownMenu>

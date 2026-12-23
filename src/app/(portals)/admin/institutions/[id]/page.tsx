@@ -1,7 +1,7 @@
 import Link from "next/link"
 import { notFound } from "next/navigation"
-import { ArrowLeft, Mail, User } from "lucide-react"
-import { Building2 } from "lucide-react"
+import { IconArrowLeft, IconMail, IconUser } from "@tabler/icons-react"
+import { IconBuildingCommunity } from "@tabler/icons-react"
 
 import { ActivityTimeline } from "@/components/shared/activity-timeline"
 import { DataFeedsTable } from "@/components/shared/data-feeds-table"
@@ -38,7 +38,7 @@ export default async function InstitutionDetailPage(
           href="/admin/institutions"
           className="flex w-fit items-center gap-1 text-sm text-muted-foreground hover:text-foreground"
         >
-          <ArrowLeft className="size-3.5" />
+          <IconArrowLeft className="size-3.5" />
           Institutions
         </Link>
         <div className="flex flex-wrap items-center justify-between gap-3">
@@ -65,7 +65,7 @@ export default async function InstitutionDetailPage(
         <TabsContent value="overview" className="flex flex-col gap-4 pt-4">
           {isPending ? (
             <EmptyState
-              icon={Building2}
+              icon={IconBuildingCommunity}
               title="Awaiting approval"
               description={`${institution.name} hasn't uploaded any data yet. Approve it to start scoring members.`}
             />
@@ -108,11 +108,11 @@ export default async function InstitutionDetailPage(
                     <h2 className="mb-3 text-sm font-semibold text-foreground">Contact</h2>
                     <div className="flex flex-col gap-3 text-sm">
                       <div className="flex items-center gap-2">
-                        <User className="size-4 text-muted-foreground" />
+                        <IconUser className="size-4 text-muted-foreground" />
                         <span>{institution.contactName}</span>
                       </div>
                       <div className="flex items-center gap-2">
-                        <Mail className="size-4 text-muted-foreground" />
+                        <IconMail className="size-4 text-muted-foreground" />
                         <span className="break-all text-muted-foreground">
                           {institution.contactEmail}
                         </span>
@@ -168,7 +168,7 @@ export default async function InstitutionDetailPage(
               <div className="rounded-xl border border-border bg-card p-4">
                 {institution.consentHistory.length === 0 ? (
                   <EmptyState
-                    icon={Building2}
+                    icon={IconBuildingCommunity}
                     title="No consent data yet"
                     description="Consent activity appears once this institution starts uploading consented member data."
                   />
@@ -203,7 +203,7 @@ export default async function InstitutionDetailPage(
               </p>
               {institution.uploads.length === 0 ? (
                 <EmptyState
-                  icon={Building2}
+                  icon={IconBuildingCommunity}
                   title="No uploads yet"
                   description="Upload history will appear here once this institution sends its first data feed."
                 />

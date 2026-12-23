@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import Link from "next/link"
-import { ChevronDown, LogOut, Settings, Users } from "lucide-react"
+import { IconChevronDown, IconLogout, IconSettings, IconUsers } from "@tabler/icons-react"
 
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
@@ -57,7 +57,7 @@ export function NavUser({
               <span className="text-xs text-muted-foreground">{user.role}</span>
             ) : null}
           </div>
-          <ChevronDown className="hidden size-3.5 text-muted-foreground sm:block" />
+          <IconChevronDown className="hidden size-3.5 text-muted-foreground sm:block" />
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="w-64">
           <div className="flex items-center gap-2 px-2 py-2">
@@ -76,12 +76,12 @@ export function NavUser({
             <>
               <DropdownMenuSeparator />
               <DropdownMenuItem className="gap-3 py-2" render={<Link href={settingsHref} />}>
-                <Settings className="size-5" />
+                <IconSettings className="size-5" />
                 Settings
               </DropdownMenuItem>
               {showTeamLink ? (
                 <DropdownMenuItem className="gap-3 py-2" render={<Link href={`${settingsHref}?tab=team`} />}>
-                  <Users className="size-5" />
+                  <IconUsers className="size-5" />
                   Manage team
                 </DropdownMenuItem>
               ) : null}
@@ -89,7 +89,7 @@ export function NavUser({
           ) : null}
           <DropdownMenuSeparator />
           <DropdownMenuItem variant="destructive" className="gap-3 py-2" onClick={() => setConfirmOpen(true)}>
-            <LogOut className="size-5" />
+            <IconLogout className="size-5" />
             Sign out
           </DropdownMenuItem>
         </DropdownMenuContent>

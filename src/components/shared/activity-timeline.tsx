@@ -1,4 +1,4 @@
-import { Clock } from "lucide-react"
+import { IconClock } from "@tabler/icons-react"
 
 import type { ActivityEvent } from "@/types/institution"
 
@@ -15,7 +15,7 @@ export function ActivityTimeline({ events }: { events: ActivityEvent[] }) {
             <div className="flex items-center gap-2">
               <span className="text-sm font-medium text-foreground">{event.label}</span>
               <span className="flex items-center gap-1 text-xs text-muted-foreground">
-                <Clock className="size-3" />
+                <IconClock className="size-3" />
                 {event.time}
               </span>
             </div>

@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react"
 import Link from "next/link"
-import { ShieldQuestion, Search } from "lucide-react"
+import { IconShieldQuestion, IconSearch } from "@tabler/icons-react"
 
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -64,7 +64,7 @@ export function ConsentRecordsExplorer({ records }: { records: ConsentRecord[] }
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center gap-2">
         <div className="relative max-w-xs flex-1">
-          <Search className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
+          <IconSearch className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
           <Input
             placeholder="Search by institution or record ID"
             className="h-10 pl-8"
@@ -133,7 +133,7 @@ export function ConsentRecordsExplorer({ records }: { records: ConsentRecord[] }
 
       {filtered.length === 0 ? (
         <EmptyState
-          icon={ShieldQuestion}
+          icon={IconShieldQuestion}
           title="No consent records match"
           description="Try a different search term, or clear a filter."
         />

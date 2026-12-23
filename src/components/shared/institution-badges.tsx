@@ -1,19 +1,13 @@
-import {
-  Building2,
-  HeartHandshake,
-  Landmark,
-  Users,
-  type LucideIcon,
-} from "lucide-react"
+import { IconBuildingCommunity, IconHeartHandshake, IconBuildingBank, IconUsers, type TablerIcon } from "@tabler/icons-react"
 
 import { StatusBadge, type StatusTone } from "@/components/shared/status-badge"
 import type { ApiHealthStatus, InstitutionStatus, InstitutionType } from "@/types/institution"
 
-const typeConfig: Record<InstitutionType, { label: string; icon: LucideIcon }> = {
-  bank: { label: "Bank", icon: Landmark },
-  sacco: { label: "SACCO", icon: Building2 },
-  savings_group: { label: "Savings group", icon: Users },
-  inclusion_partner: { label: "Inclusion partner", icon: HeartHandshake },
+const typeConfig: Record<InstitutionType, { label: string; icon: TablerIcon }> = {
+  bank: { label: "Bank", icon: IconBuildingBank },
+  sacco: { label: "SACCO", icon: IconBuildingCommunity },
+  savings_group: { label: "Savings group", icon: IconUsers },
+  inclusion_partner: { label: "Inclusion partner", icon: IconHeartHandshake },
 }
 
 export function InstitutionTypeTag({ type }: { type: InstitutionType }) {

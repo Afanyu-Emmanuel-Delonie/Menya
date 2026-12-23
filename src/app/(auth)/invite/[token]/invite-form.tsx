@@ -4,7 +4,7 @@ import { useState } from "react"
 import Link from "next/link"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useForm } from "react-hook-form"
-import { CheckCircle2, Eye, EyeOff, TimerOff } from "lucide-react"
+import { IconCircleCheck, IconEye, IconEyeOff, IconHourglassOff } from "@tabler/icons-react"
 
 import { AuthShell } from "@/components/auth/auth-shell"
 import { Button } from "@/components/ui/button"
@@ -36,7 +36,7 @@ export function InviteForm({ expired }: { expired: boolean }) {
       <AuthShell title="This invite has expired" subtitle="">
         <div className="flex flex-col items-center gap-4 text-center">
           <span className="flex size-14 items-center justify-center rounded-full bg-muted text-muted-foreground">
-            <TimerOff className="size-7" />
+            <IconHourglassOff className="size-7" />
           </span>
           <p className="text-sm text-muted-foreground">
             Ask whoever invited you to send a new invite link.
@@ -54,7 +54,7 @@ export function InviteForm({ expired }: { expired: boolean }) {
       <AuthShell title="You're all set" subtitle="">
         <div className="flex flex-col items-center gap-4 text-center">
           <span className="flex size-14 items-center justify-center rounded-full bg-success/10 text-success">
-            <CheckCircle2 className="size-7" />
+            <IconCircleCheck className="size-7" />
           </span>
           <p className="text-sm text-muted-foreground">
             Your account at {demoInvite.institution} is ready. Sign in to get started.
@@ -100,7 +100,7 @@ export function InviteForm({ expired }: { expired: boolean }) {
               className="absolute top-1/2 right-3 -translate-y-1/2 text-muted-foreground hover:text-foreground"
               aria-label={showPassword ? "Hide password" : "Show password"}
             >
-              {showPassword ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
+              {showPassword ? <IconEyeOff className="size-4" /> : <IconEye className="size-4" />}
             </button>
           </div>
           <PasswordStrength password={watch("password")} />

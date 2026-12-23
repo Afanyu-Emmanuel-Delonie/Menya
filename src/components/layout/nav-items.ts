@@ -1,19 +1,9 @@
-import {
-  LayoutDashboard,
-  BellRing,
-  Cpu,
-  Building2,
-  Database,
-  ShieldCheck,
-  ScrollText,
-  Settings,
-  type LucideIcon,
-} from "lucide-react"
+import { IconLayoutDashboard, IconBellRinging, IconCpu, IconBuildingCommunity, IconDatabase, IconShieldCheck, IconFileDescription, IconSettings, type TablerIcon } from "@tabler/icons-react"
 
 export type NavItem = {
   title: string
   url: string
-  icon: LucideIcon
+  icon: TablerIcon
   badge?: number
 }
 
@@ -25,29 +15,29 @@ export type NavGroup = {
 export const adminNavGroups: NavGroup[] = [
   {
     items: [
-      { title: "Dashboard", url: "/admin/dashboard", icon: LayoutDashboard },
+      { title: "Dashboard", url: "/admin/dashboard", icon: IconLayoutDashboard },
     ],
   },
   {
     label: "Platform",
     items: [
-      { title: "Models", url: "/admin/models", icon: Cpu },
-      { title: "Institutions", url: "/admin/institutions", icon: Building2 },
-      { title: "Data & APIs", url: "/admin/data-apis", icon: Database },
+      { title: "Models", url: "/admin/models", icon: IconCpu },
+      { title: "Institutions", url: "/admin/institutions", icon: IconBuildingCommunity },
+      { title: "Data & APIs", url: "/admin/data-apis", icon: IconDatabase },
     ],
   },
   {
     label: "Oversight",
     items: [
-      { title: "Alerts & Incidents", url: "/admin/alerts", icon: BellRing },
-      { title: "Consent Analytics", url: "/admin/consent-analytics", icon: ShieldCheck },
-      { title: "Audit Logs", url: "/admin/audit-logs", icon: ScrollText },
+      { title: "Alerts & Incidents", url: "/admin/alerts", icon: IconBellRinging },
+      { title: "Consent Analytics", url: "/admin/consent-analytics", icon: IconShieldCheck },
+      { title: "Audit Logs", url: "/admin/audit-logs", icon: IconFileDescription },
     ],
   },
   {
     label: "Admin",
     items: [
-      { title: "Settings", url: "/admin/settings", icon: Settings },
+      { title: "Settings", url: "/admin/settings", icon: IconSettings },
     ],
   },
 ]

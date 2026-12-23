@@ -3,15 +3,15 @@
 import { useState } from "react"
 import { useRouter } from "next/navigation"
 import { toast } from "sonner"
-import { Flag, MessageSquare, RefreshCw } from "lucide-react"
+import { IconFlag, IconMessage, IconRefresh } from "@tabler/icons-react"
 
 import { Button } from "@/components/ui/button"
 import type { TimelineEntry } from "@/types/alert"
 
 const typeIcon = {
-  update: MessageSquare,
-  status_change: RefreshCw,
-  action: Flag,
+  update: IconMessage,
+  status_change: IconRefresh,
+  action: IconFlag,
 } as const
 
 export function IncidentTimeline({

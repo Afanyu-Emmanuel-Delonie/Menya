@@ -4,7 +4,7 @@ import { useState } from "react"
 import Link from "next/link"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useForm } from "react-hook-form"
-import { MailCheck } from "lucide-react"
+import { IconMailCheck } from "@tabler/icons-react"
 
 import { AuthShell } from "@/components/auth/auth-shell"
 import { Button } from "@/components/ui/button"
@@ -28,7 +28,7 @@ export default function ForgotPasswordPage() {
       <AuthShell title="Check your email" subtitle="">
         <div className="flex flex-col items-center gap-4 text-center">
           <span className="flex size-14 items-center justify-center rounded-full bg-success/10 text-success">
-            <MailCheck className="size-7" />
+            <IconMailCheck className="size-7" />
           </span>
           <p className="text-sm text-muted-foreground">
             If an account exists for that email, we sent a link to reset the password. It&apos;s valid for

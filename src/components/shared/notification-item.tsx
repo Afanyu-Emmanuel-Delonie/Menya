@@ -1,24 +1,16 @@
 import Link from "next/link"
-import {
-  Building2,
-  Cpu,
-  Database,
-  ShieldCheck,
-  Users,
-  Wrench,
-  type LucideIcon,
-} from "lucide-react"
+import { IconBuildingCommunity, IconCpu, IconDatabase, IconShieldCheck, IconUsers, IconTool, type TablerIcon } from "@tabler/icons-react"
 import { cn } from "cn"
 
 import type { NotificationCategory, NotificationItem } from "@/types/notification"
 
-const categoryConfig: Record<NotificationCategory, { label: string; icon: LucideIcon }> = {
-  institution: { label: "Institutions", icon: Building2 },
-  model: { label: "Models", icon: Cpu },
-  data_apis: { label: "Data & APIs", icon: Database },
-  consent: { label: "Consent", icon: ShieldCheck },
-  staff: { label: "Staff", icon: Users },
-  system: { label: "System", icon: Wrench },
+const categoryConfig: Record<NotificationCategory, { label: string; icon: TablerIcon }> = {
+  institution: { label: "Institutions", icon: IconBuildingCommunity },
+  model: { label: "Models", icon: IconCpu },
+  data_apis: { label: "Data & APIs", icon: IconDatabase },
+  consent: { label: "Consent", icon: IconShieldCheck },
+  staff: { label: "Staff", icon: IconUsers },
+  system: { label: "System", icon: IconTool },
 }
 
 export function NotificationRow({

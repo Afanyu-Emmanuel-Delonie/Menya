@@ -1,4 +1,4 @@
-import { Package } from "lucide-react"
+import { IconPackage } from "@tabler/icons-react"
 import { ComingSoonPage } from "@/components/shared/coming-soon-page"
 
 export default function BankProductsPage() {
@@ -6,7 +6,7 @@ export default function BankProductsPage() {
     <ComingSoonPage
       title="Loan Products"
       subtitle="The loan products this bank offers through Menya."
-      icon={Package}
+      icon={IconPackage}
     />
   )
 }

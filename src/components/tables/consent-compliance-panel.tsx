@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { ShieldCheck } from "lucide-react"
+import { IconShieldCheck } from "@tabler/icons-react"
 import { cn } from "cn"
 
 import {
@@ -47,7 +47,7 @@ export function ConsentCompliancePanel({ records }: { records: ConsentRecord[] }
 
       {tracked.length === 0 ? (
         <EmptyState
-          icon={ShieldCheck}
+          icon={IconShieldCheck}
           title="Nothing needs attention"
           description="No consents are expired or expiring in the next 30 days."
         />

@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { ArrowUpRight, ArrowDownRight, TriangleAlert } from "lucide-react"
+import { IconArrowUpRight, IconArrowDownRight, IconAlertTriangle } from "@tabler/icons-react"
 import { cn } from "cn"
 
 import { ScopeTag } from "@/components/shared/consent-badges"
@@ -23,9 +23,9 @@ export function WithdrawalReasonsChart({ reasons }: { reasons: WithdrawalReason[
                 )}
               >
                 {item.trendPct >= 0 ? (
-                  <ArrowUpRight className="size-3" />
+                  <IconArrowUpRight className="size-3" />
                 ) : (
-                  <ArrowDownRight className="size-3" />
+                  <IconArrowDownRight className="size-3" />
                 )}
                 {Math.abs(item.trendPct)}%
               </span>
@@ -60,7 +60,7 @@ export function WithdrawalHotspots({ hotspots }: { hotspots: WithdrawalHotspot[]
               href={hotspot.institutionLink}
               className="flex items-center gap-1.5 text-sm font-medium text-foreground hover:underline"
             >
-              <TriangleAlert className="size-3.5 text-destructive" />
+              <IconAlertTriangle className="size-3.5 text-destructive" />
               {hotspot.institutionName}
             </Link>
             <span className="font-mono text-xs font-medium tabular-nums text-destructive">

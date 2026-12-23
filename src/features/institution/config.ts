@@ -1,4 +1,5 @@
 import type { InstitutionKind } from "@/types/registration"
+import type { DataSourceConfig } from "@/types/uploads"
 
 export type InstitutionKindConfig = {
   label: string
@@ -66,3 +67,68 @@ export const consentPolicyText =
   "has given consent through Menya — your institution cannot submit someone's data and expect a score back " +
   "without it. Customers see who is asking, what for, and can withdraw consent at any time, which immediately " +
   "stops any new access to their data."
+
+/** The fixed set of fields Menya maps every upload's columns onto, regardless of source. */
+export const menyaUploadFields = [
+  "Account/Member number",
+  "Phone",
+  "Date",
+  "Amount",
+  "Type",
+  "Balance",
+  "Description",
+] as const
+
+export const requiredUploadFields: (typeof menyaUploadFields)[number][] = [
+  "Account/Member number",
+  "Phone",
+  "Date",
+  "Amount",
+]
+
+export const dataSourceConfig: Record<InstitutionKind, DataSourceConfig[]> = {
+  bank: [
+    {
+      id: "core_banking",
+      label: "Core banking export",
+      description: "Account transactions, balances and loan repayments from your core banking system.",
+      schedule: "Weekly, Mondays",
+      templateFile: "/templates/core_banking_template.csv",
+      fields: [...menyaUploadFields],
+    },
+    {
+      id: "momo",
+      label: "MoMo statements",
+      description: "Mobile money transaction statements for your customers.",
+      schedule: "Weekly, Wednesdays",
+      templateFile: "/templates/momo_template.csv",
+      fields: [...menyaUploadFields],
+    },
+  ],
+  sacco: [
+    {
+      id: "sacco_ledger",
+      label: "SACCO ledger",
+      description: "Member savings, loan repayments and share transactions from your SACCO system.",
+      schedule: "Weekly, Mondays",
+      templateFile: "/templates/sacco_ledger_template.csv",
+      fields: [...menyaUploadFields],
+    },
+    {
+      id: "momo",
+      label: "MoMo statements",
+      description: "Mobile money transaction statements for your members.",
+      schedule: "Weekly, Wednesdays",
+      templateFile: "/templates/momo_template.csv",
+      fields: [...menyaUploadFields],
+    },
+    {
+      id: "share_capital",
+      label: "Share capital records",
+      description: "Member share capital contributions and balances.",
+      schedule: "Monthly, 1st",
+      templateFile: "/templates/share_capital_template.csv",
+      fields: [...menyaUploadFields],
+    },
+  ],
+}

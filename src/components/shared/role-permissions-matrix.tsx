@@ -2,18 +2,7 @@
 
 import { useState } from "react"
 import { toast } from "sonner"
-import {
-  BellRing,
-  Building2,
-  Cpu,
-  Database,
-  LayoutDashboard,
-  Lock,
-  ScrollText,
-  Settings as SettingsIcon,
-  ShieldCheck,
-  type LucideIcon,
-} from "lucide-react"
+import { IconBellRinging, IconBuildingCommunity, IconCpu, IconDatabase, IconLayoutDashboard, IconLock, IconFileDescription, IconSettings as SettingsIcon, IconShieldCheck, type TablerIcon } from "@tabler/icons-react"
 
 import {
   Select,
@@ -34,14 +23,14 @@ import { RoleBadge } from "@/components/shared/role-badge"
 import { cn } from "cn"
 import type { AccessLevel, PlatformSection, RolePermissions, StaffRole } from "@/types/staff"
 
-const sectionConfig: Record<PlatformSection, { label: string; icon: LucideIcon }> = {
-  dashboard: { label: "Dashboard", icon: LayoutDashboard },
-  models: { label: "Models", icon: Cpu },
-  institutions: { label: "Institutions", icon: Building2 },
-  data_apis: { label: "Data & APIs", icon: Database },
-  alerts_incidents: { label: "Alerts & Incidents", icon: BellRing },
-  consent_analytics: { label: "Consent Analytics", icon: ShieldCheck },
-  audit_logs: { label: "Audit Logs", icon: ScrollText },
+const sectionConfig: Record<PlatformSection, { label: string; icon: TablerIcon }> = {
+  dashboard: { label: "Dashboard", icon: IconLayoutDashboard },
+  models: { label: "Models", icon: IconCpu },
+  institutions: { label: "Institutions", icon: IconBuildingCommunity },
+  data_apis: { label: "Data & APIs", icon: IconDatabase },
+  alerts_incidents: { label: "Alerts & Incidents", icon: IconBellRinging },
+  consent_analytics: { label: "Consent Analytics", icon: IconShieldCheck },
+  audit_logs: { label: "Audit Logs", icon: IconFileDescription },
   settings: { label: "Settings", icon: SettingsIcon },
 }
 
@@ -113,7 +102,7 @@ export function RolePermissionsMatrix({ permissions: initial }: { permissions: R
               <TableHead>Section</TableHead>
               <TableHead>
                 <span className="inline-flex items-center gap-1.5">
-                  <Lock className="size-3.5" />
+                  <IconLock className="size-3.5" />
                   Super Admin
                 </span>
               </TableHead>

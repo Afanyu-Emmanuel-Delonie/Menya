@@ -2,7 +2,7 @@
 
 import { Suspense, useEffect, useState } from "react"
 import { useRouter, useSearchParams } from "next/navigation"
-import { Hourglass, TriangleAlert } from "lucide-react"
+import { IconHourglass, IconAlertTriangle } from "@tabler/icons-react"
 
 import { AuthShell } from "@/components/auth/auth-shell"
 import { Button } from "@/components/ui/button"
@@ -53,7 +53,7 @@ function InstitutionPending({ referenceNumber }: { referenceNumber: string }) {
       <AuthShell title="We couldn't find that application" subtitle="">
         <div className="flex flex-col items-center gap-4 text-center">
           <span className="flex size-14 items-center justify-center rounded-full bg-muted text-muted-foreground">
-            <TriangleAlert className="size-7" />
+            <IconAlertTriangle className="size-7" />
           </span>
           <p className="text-sm text-muted-foreground">
             Check the link you were given, or start a new application.
@@ -73,7 +73,7 @@ function InstitutionPending({ referenceNumber }: { referenceNumber: string }) {
       <div className="flex flex-col gap-6">
         <div className="flex flex-col items-center gap-1 text-center">
           <span className="flex size-14 items-center justify-center rounded-full bg-accent text-primary">
-            <Hourglass className="size-7" />
+            <IconHourglass className="size-7" />
           </span>
           <p className="mt-2 text-sm text-muted-foreground">Your reference number</p>
           <p className="font-mono text-lg font-semibold tabular-nums text-foreground">
@@ -146,7 +146,7 @@ function GroupPending() {
     <AuthShell title="Your group is waiting for approval" subtitle="">
       <div className="flex flex-col items-center gap-4 text-center">
         <span className="flex size-14 items-center justify-center rounded-full bg-kivu-100 text-kivu-700">
-          <Hourglass className="size-7" />
+          <IconHourglass className="size-7" />
         </span>
         <p className="text-sm text-muted-foreground">
           Thanks, {user.name.split(" ")[0]}. Menya checks every new savings group before it goes live —{" "}
