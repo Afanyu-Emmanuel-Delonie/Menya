@@ -42,6 +42,7 @@ export type InstitutionDetail = Institution & {
   loansProposed: number
   avgInclusionScore: number
   membersScoredHistory: { label: string; value: number }[]
+  scoreDistribution: { bucket: string; count: number }[]
   consentHistory: ConsentMonth[]
   uploads: UploadRecord[]
   apiKeyMasked: string

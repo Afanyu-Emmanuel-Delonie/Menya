@@ -14,6 +14,7 @@ export type NavItem = {
   title: string
   url: string
   icon: LucideIcon
+  badge?: number
 }
 
 export type NavGroup = {

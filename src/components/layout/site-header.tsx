@@ -11,10 +11,12 @@ export function SiteHeader({
   user,
   notificationsHref = "/admin/notifications",
   settingsHref = "/admin/settings",
+  onSignOut,
 }: {
   user: AppUser
   notificationsHref?: string
   settingsHref?: string
+  onSignOut?: () => void
 }) {
   return (
     <header className="sticky top-0 z-10 flex h-16 shrink-0 items-center gap-3 border-b border-border bg-background px-6">
@@ -30,7 +32,7 @@ export function SiteHeader({
 
       <div className="ml-auto flex items-center gap-2">
         <NotificationsDropdown viewAllHref={notificationsHref} />
-        <NavUser user={user} settingsHref={settingsHref} />
+        <NavUser user={user} settingsHref={settingsHref} onSignOut={onSignOut} />
       </div>
     </header>
   )

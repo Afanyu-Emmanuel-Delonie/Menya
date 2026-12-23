@@ -1,0 +1,6 @@
+import { InviteForm } from "@/app/(auth)/invite/[token]/invite-form"
+
+export default async function InvitePage({ params }: { params: Promise<{ token: string }> }) {
+  const { token } = await params
+  return <InviteForm expired={token === "expired"} />
+}
