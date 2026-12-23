@@ -1,6 +1,8 @@
 "use client"
 
-import { LogOut, Settings, UserRound, Users } from "lucide-react"
+import { useState } from "react"
+import Link from "next/link"
+import { ChevronDown, LogOut, Settings, Users } from "lucide-react"
 
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
@@ -8,10 +10,19 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
-  DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog"
 
 export type AppUser = {
   name: string
@@ -20,64 +31,84 @@ export type AppUser = {
   initials: string
 }
 
-const staffUsers: AppUser[] = [
-  { name: "Amara Diallo", email: "amara@menya.io", role: "Admin", initials: "AD" },
-  { name: "Kwame Asante", email: "kwame@menya.io", role: "Analyst", initials: "KA" },
-  { name: "Fatima Nkosi", email: "fatima@menya.io", role: "Support", initials: "FN" },
-]
+export function NavUser({
+  user,
+  settingsHref,
+  showTeamLink = true,
+  onSignOut,
+}: {
+  user: AppUser
+  settingsHref?: string
+  showTeamLink?: boolean
+  onSignOut?: () => void
+}) {
+  const [confirmOpen, setConfirmOpen] = useState(false)
 
-export function NavUser({ user }: { user: AppUser }) {
   return (
-    <DropdownMenu>
-      <DropdownMenuTrigger className="flex items-center outline-none">
-        <Avatar size="md">
-          <AvatarFallback className="bg-primary text-primary-foreground text-xs">{user.initials}</AvatarFallback>
-        </Avatar>
-      </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-64">
-        <div className="flex items-center gap-2 px-2 py-2">
-          <Avatar size="sm">
+    <>
+      <DropdownMenu>
+        <DropdownMenuTrigger className="flex items-center gap-2.5 rounded-lg px-2 py-1.5 outline-none hover:bg-muted transition-colors">
+          <Avatar size="default">
             <AvatarFallback className="bg-primary text-primary-foreground text-xs">{user.initials}</AvatarFallback>
           </Avatar>
-          <div className="flex flex-col leading-tight">
+          <div className="hidden flex-col items-start leading-tight sm:flex">
             <span className="text-sm font-medium text-foreground">{user.name}</span>
-            <span className="text-xs text-muted-foreground">{user.email}</span>
+            {user.role ? (
+              <span className="text-xs text-muted-foreground">{user.role}</span>
+            ) : null}
           </div>
-          {user.role ? (
-            <Badge variant="secondary" className="ml-auto text-[10px]">{user.role}</Badge>
-          ) : null}
-        </div>
-        <DropdownMenuSeparator />
-        <DropdownMenuItem className="gap-3 py-2">
-          <UserRound className="size-5" />
-          Profile
-        </DropdownMenuItem>
-        <DropdownMenuItem className="gap-3 py-2">
-          <Settings className="size-5" />
-          Settings
-        </DropdownMenuItem>
-        <DropdownMenuSeparator />
-        <DropdownMenuLabel className="flex items-center gap-2 text-xs text-muted-foreground">
-          <Users className="size-3.5" />
-          Staff
-        </DropdownMenuLabel>
-        {staffUsers.map((staff) => (
-          <DropdownMenuItem key={staff.email} className="gap-2 py-1.5">
+          <ChevronDown className="hidden size-3.5 text-muted-foreground sm:block" />
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="end" className="w-64">
+          <div className="flex items-center gap-2 px-2 py-2">
             <Avatar size="sm">
-              <AvatarFallback className="bg-muted text-muted-foreground text-xs">{staff.initials}</AvatarFallback>
+              <AvatarFallback className="bg-primary text-primary-foreground text-xs">{user.initials}</AvatarFallback>
             </Avatar>
-            <div className="flex flex-col leading-tight">
-              <span className="text-sm font-medium">{staff.name}</span>
-              <span className="text-xs text-muted-foreground">{staff.role}</span>
+            <div className="flex min-w-0 flex-col leading-tight">
+              <span className="truncate text-sm font-medium text-foreground">{user.name}</span>
+              <span className="truncate text-xs text-muted-foreground">{user.email}</span>
             </div>
+            {user.role ? (
+              <Badge variant="secondary" className="ml-auto shrink-0 text-[10px]">{user.role}</Badge>
+            ) : null}
+          </div>
+          {settingsHref ? (
+            <>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem className="gap-3 py-2" render={<Link href={settingsHref} />}>
+                <Settings className="size-5" />
+                Settings
+              </DropdownMenuItem>
+              {showTeamLink ? (
+                <DropdownMenuItem className="gap-3 py-2" render={<Link href={`${settingsHref}?tab=team`} />}>
+                  <Users className="size-5" />
+                  Manage team
+                </DropdownMenuItem>
+              ) : null}
+            </>
+          ) : null}
+          <DropdownMenuSeparator />
+          <DropdownMenuItem variant="destructive" className="gap-3 py-2" onClick={() => setConfirmOpen(true)}>
+            <LogOut className="size-5" />
+            Sign out
           </DropdownMenuItem>
-        ))}
-        <DropdownMenuSeparator />
-        <DropdownMenuItem variant="destructive" className="gap-3 py-2">
-          <LogOut className="size-5" />
-          Log out
-        </DropdownMenuItem>
-      </DropdownMenuContent>
-    </DropdownMenu>
+        </DropdownMenuContent>
+      </DropdownMenu>
+
+      <AlertDialog open={confirmOpen} onOpenChange={setConfirmOpen}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Sign out of Menya?</AlertDialogTitle>
+            <AlertDialogDescription>You&apos;ll need to sign in again to get back in.</AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogAction variant="destructive" onClick={onSignOut}>
+              Sign out
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+    </>
   )
 }

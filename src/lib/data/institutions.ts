@@ -58,6 +58,16 @@ function buildUploads(base: Institution, seed: number): UploadRecord[] {
   }))
 }
 
+function buildScoreDistribution(base: Institution, seed: number) {
+  if (base.status === "pending") return []
+  const labels = ["0–20", "21–40", "41–60", "61–80", "81–100"]
+  const weights = [0.05, 0.15, 0.3, 0.32, 0.18]
+  return labels.map((bucket, i) => ({
+    bucket,
+    count: Math.round(base.membersScored * weights[i] * (0.9 + ((seed + i) % 20) / 100)),
+  }))
+}
+
 function buildActivity(base: Institution): ActivityEvent[] {
   const events: ActivityEvent[] = [
     { id: "joined", label: "Joined Menya", detail: `Onboarded as a ${base.type.replace("_", " ")}`, time: base.joinedAt },
@@ -94,6 +104,7 @@ export async function getInstitutionById(id: string): Promise<InstitutionDetail 
     loansProposed: base.status === "pending" ? 0 : Math.round(base.membersScored * 0.08),
     avgInclusionScore: base.status === "pending" ? 0 : Math.round((55 + (seed % 30)) * 10) / 10,
     membersScoredHistory: buildMembersScoredHistory(base, seed),
+    scoreDistribution: buildScoreDistribution(base, seed),
     consentHistory: buildConsentHistory(base, seed),
     uploads: buildUploads(base, seed),
     apiKeyMasked: maskedApiKey(id, seed),

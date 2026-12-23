@@ -1,0 +1,632 @@
+[
+  {
+    "date": "2026-08-18",
+    "requested": 393,
+    "granted": 368,
+    "withdrawn": 8,
+    "expired": 7
+  },
+  {
+    "date": "2026-08-19",
+    "requested": 378,
+    "granted": 348,
+    "withdrawn": 7,
+    "expired": 6
+  },
+  {
+    "date": "2026-08-20",
+    "requested": 419,
+    "granted": 383,
+    "withdrawn": 7,
+    "expired": 9
+  },
+  {
+    "date": "2026-08-21",
+    "requested": 218,
+    "granted": 198,
+    "withdrawn": 4,
+    "expired": 2
+  },
+  {
+    "date": "2026-08-22",
+    "requested": 234,
+    "granted": 214,
+    "withdrawn": 5,
+    "expired": 4
+  },
+  {
+    "date": "2026-08-23",
+    "requested": 444,
+    "granted": 424,
+    "withdrawn": 10,
+    "expired": 7
+  },
+  {
+    "date": "2026-08-24",
+    "requested": 402,
+    "granted": 383,
+    "withdrawn": 8,
+    "expired": 9
+  },
+  {
+    "date": "2026-08-25",
+    "requested": 473,
+    "granted": 438,
+    "withdrawn": 8,
+    "expired": 9
+  },
+  {
+    "date": "2026-08-26",
+    "requested": 472,
+    "granted": 431,
+    "withdrawn": 9,
+    "expired": 9
+  },
+  {
+    "date": "2026-08-27",
+    "requested": 494,
+    "granted": 459,
+    "withdrawn": 12,
+    "expired": 11
+  },
+  {
+    "date": "2026-08-28",
+    "requested": 263,
+    "granted": 238,
+    "withdrawn": 4,
+    "expired": 3
+  },
+  {
+    "date": "2026-08-29",
+    "requested": 254,
+    "granted": 239,
+    "withdrawn": 6,
+    "expired": 6
+  },
+  {
+    "date": "2026-08-30",
+    "requested": 495,
+    "granted": 464,
+    "withdrawn": 12,
+    "expired": 11
+  },
+  {
+    "date": "2026-08-31",
+    "requested": 479,
+    "granted": 441,
+    "withdrawn": 9,
+    "expired": 11
+  },
+  {
+    "date": "2026-09-01",
+    "requested": 490,
+    "granted": 451,
+    "withdrawn": 12,
+    "expired": 10
+  },
+  {
+    "date": "2026-09-02",
+    "requested": 460,
+    "granted": 437,
+    "withdrawn": 8,
+    "expired": 7
+  },
+  {
+    "date": "2026-09-03",
+    "requested": 432,
+    "granted": 391,
+    "withdrawn": 9,
+    "expired": 9
+  },
+  {
+    "date": "2026-09-04",
+    "requested": 288,
+    "granted": 274,
+    "withdrawn": 6,
+    "expired": 6
+  },
+  {
+    "date": "2026-09-05",
+    "requested": 245,
+    "granted": 225,
+    "withdrawn": 4,
+    "expired": 3
+  },
+  {
+    "date": "2026-09-06",
+    "requested": 460,
+    "granted": 426,
+    "withdrawn": 10,
+    "expired": 10
+  },
+  {
+    "date": "2026-09-07",
+    "requested": 507,
+    "granted": 480,
+    "withdrawn": 9,
+    "expired": 10
+  },
+  {
+    "date": "2026-09-08",
+    "requested": 479,
+    "granted": 444,
+    "withdrawn": 9,
+    "expired": 8
+  },
+  {
+    "date": "2026-09-09",
+    "requested": 468,
+    "granted": 431,
+    "withdrawn": 8,
+    "expired": 6
+  },
+  {
+    "date": "2026-09-10",
+    "requested": 472,
+    "granted": 432,
+    "withdrawn": 10,
+    "expired": 9
+  },
+  {
+    "date": "2026-09-11",
+    "requested": 265,
+    "granted": 245,
+    "withdrawn": 4,
+    "expired": 3
+  },
+  {
+    "date": "2026-09-12",
+    "requested": 237,
+    "granted": 227,
+    "withdrawn": 4,
+    "expired": 5
+  },
+  {
+    "date": "2026-09-13",
+    "requested": 453,
+    "granted": 421,
+    "withdrawn": 7,
+    "expired": 10
+  },
+  {
+    "date": "2026-09-14",
+    "requested": 414,
+    "granted": 382,
+    "withdrawn": 7,
+    "expired": 9
+  },
+  {
+    "date": "2026-09-15",
+    "requested": 454,
+    "granted": 411,
+    "withdrawn": 11,
+    "expired": 10
+  },
+  {
+    "date": "2026-09-16",
+    "requested": 457,
+    "granted": 433,
+    "withdrawn": 9,
+    "expired": 10
+  },
+  {
+    "date": "2026-09-17",
+    "requested": 439,
+    "granted": 400,
+    "withdrawn": 7,
+    "expired": 5
+  },
+  {
+    "date": "2026-09-18",
+    "requested": 215,
+    "granted": 197,
+    "withdrawn": 5,
+    "expired": 4
+  },
+  {
+    "date": "2026-09-19",
+    "requested": 235,
+    "granted": 225,
+    "withdrawn": 4,
+    "expired": 4
+  },
+  {
+    "date": "2026-09-20",
+    "requested": 403,
+    "granted": 370,
+    "withdrawn": 9,
+    "expired": 7
+  },
+  {
+    "date": "2026-09-21",
+    "requested": 386,
+    "granted": 369,
+    "withdrawn": 9,
+    "expired": 5
+  },
+  {
+    "date": "2026-09-22",
+    "requested": 405,
+    "granted": 385,
+    "withdrawn": 10,
+    "expired": 8
+  },
+  {
+    "date": "2026-09-23",
+    "requested": 402,
+    "granted": 381,
+    "withdrawn": 7,
+    "expired": 7
+  },
+  {
+    "date": "2026-09-24",
+    "requested": 411,
+    "granted": 383,
+    "withdrawn": 9,
+    "expired": 8
+  },
+  {
+    "date": "2026-09-25",
+    "requested": 214,
+    "granted": 205,
+    "withdrawn": 5,
+    "expired": 5
+  },
+  {
+    "date": "2026-09-26",
+    "requested": 201,
+    "granted": 189,
+    "withdrawn": 4,
+    "expired": 5
+  },
+  {
+    "date": "2026-09-27",
+    "requested": 367,
+    "granted": 350,
+    "withdrawn": 7,
+    "expired": 9
+  },
+  {
+    "date": "2026-09-28",
+    "requested": 365,
+    "granted": 336,
+    "withdrawn": 7,
+    "expired": 8
+  },
+  {
+    "date": "2026-09-29",
+    "requested": 376,
+    "granted": 358,
+    "withdrawn": 8,
+    "expired": 5
+  },
+  {
+    "date": "2026-09-30",
+    "requested": 349,
+    "granted": 334,
+    "withdrawn": 7,
+    "expired": 5
+  },
+  {
+    "date": "2026-10-01",
+    "requested": 372,
+    "granted": 352,
+    "withdrawn": 8,
+    "expired": 8
+  },
+  {
+    "date": "2026-10-02",
+    "requested": 186,
+    "granted": 177,
+    "withdrawn": 4,
+    "expired": 3
+  },
+  {
+    "date": "2026-10-03",
+    "requested": 197,
+    "granted": 178,
+    "withdrawn": 4,
+    "expired": 5
+  },
+  {
+    "date": "2026-10-04",
+    "requested": 373,
+    "granted": 345,
+    "withdrawn": 7,
+    "expired": 7
+  },
+  {
+    "date": "2026-10-05",
+    "requested": 376,
+    "granted": 350,
+    "withdrawn": 6,
+    "expired": 5
+  },
+  {
+    "date": "2026-10-06",
+    "requested": 333,
+    "granted": 302,
+    "withdrawn": 6,
+    "expired": 7
+  },
+  {
+    "date": "2026-10-07",
+    "requested": 389,
+    "granted": 366,
+    "withdrawn": 6,
+    "expired": 4
+  },
+  {
+    "date": "2026-10-08",
+    "requested": 350,
+    "granted": 330,
+    "withdrawn": 6,
+    "expired": 8
+  },
+  {
+    "date": "2026-10-09",
+    "requested": 209,
+    "granted": 199,
+    "withdrawn": 5,
+    "expired": 3
+  },
+  {
+    "date": "2026-10-10",
+    "requested": 190,
+    "granted": 178,
+    "withdrawn": 3,
+    "expired": 3
+  },
+  {
+    "date": "2026-10-11",
+    "requested": 362,
+    "granted": 331,
+    "withdrawn": 8,
+    "expired": 6
+  },
+  {
+    "date": "2026-10-12",
+    "requested": 383,
+    "granted": 358,
+    "withdrawn": 6,
+    "expired": 8
+  },
+  {
+    "date": "2026-10-13",
+    "requested": 405,
+    "granted": 387,
+    "withdrawn": 7,
+    "expired": 4
+  },
+  {
+    "date": "2026-10-14",
+    "requested": 359,
+    "granted": 330,
+    "withdrawn": 6,
+    "expired": 5
+  },
+  {
+    "date": "2026-10-15",
+    "requested": 442,
+    "granted": 413,
+    "withdrawn": 10,
+    "expired": 7
+  },
+  {
+    "date": "2026-10-16",
+    "requested": 231,
+    "granted": 208,
+    "withdrawn": 5,
+    "expired": 5
+  },
+  {
+    "date": "2026-10-17",
+    "requested": 223,
+    "granted": 203,
+    "withdrawn": 5,
+    "expired": 4
+  },
+  {
+    "date": "2026-10-18",
+    "requested": 391,
+    "granted": 354,
+    "withdrawn": 9,
+    "expired": 6
+  },
+  {
+    "date": "2026-10-19",
+    "requested": 460,
+    "granted": 436,
+    "withdrawn": 9,
+    "expired": 11
+  },
+  {
+    "date": "2026-10-20",
+    "requested": 407,
+    "granted": 370,
+    "withdrawn": 8,
+    "expired": 8
+  },
+  {
+    "date": "2026-10-21",
+    "requested": 415,
+    "granted": 393,
+    "withdrawn": 7,
+    "expired": 5
+  },
+  {
+    "date": "2026-10-22",
+    "requested": 462,
+    "granted": 433,
+    "withdrawn": 9,
+    "expired": 6
+  },
+  {
+    "date": "2026-10-23",
+    "requested": 270,
+    "granted": 251,
+    "withdrawn": 6,
+    "expired": 3
+  },
+  {
+    "date": "2026-10-24",
+    "requested": 275,
+    "granted": 257,
+    "withdrawn": 5,
+    "expired": 3
+  },
+  {
+    "date": "2026-10-25",
+    "requested": 447,
+    "granted": 421,
+    "withdrawn": 10,
+    "expired": 6
+  },
+  {
+    "date": "2026-10-26",
+    "requested": 502,
+    "granted": 466,
+    "withdrawn": 8,
+    "expired": 10
+  },
+  {
+    "date": "2026-10-27",
+    "requested": 472,
+    "granted": 430,
+    "withdrawn": 11,
+    "expired": 5
+  },
+  {
+    "date": "2026-10-28",
+    "requested": 440,
+    "granted": 422,
+    "withdrawn": 8,
+    "expired": 8
+  },
+  {
+    "date": "2026-10-29",
+    "requested": 478,
+    "granted": 448,
+    "withdrawn": 9,
+    "expired": 10
+  },
+  {
+    "date": "2026-10-30",
+    "requested": 245,
+    "granted": 235,
+    "withdrawn": 6,
+    "expired": 4
+  },
+  {
+    "date": "2026-10-31",
+    "requested": 248,
+    "granted": 231,
+    "withdrawn": 19,
+    "expired": 4
+  },
+  {
+    "date": "2026-11-01",
+    "requested": 479,
+    "granted": 438,
+    "withdrawn": 30,
+    "expired": 5
+  },
+  {
+    "date": "2026-11-02",
+    "requested": 514,
+    "granted": 474,
+    "withdrawn": 31,
+    "expired": 7
+  },
+  {
+    "date": "2026-11-03",
+    "requested": 479,
+    "granted": 432,
+    "withdrawn": 10,
+    "expired": 5
+  },
+  {
+    "date": "2026-11-04",
+    "requested": 515,
+    "granted": 487,
+    "withdrawn": 11,
+    "expired": 11
+  },
+  {
+    "date": "2026-11-05",
+    "requested": 431,
+    "granted": 403,
+    "withdrawn": 9,
+    "expired": 7
+  },
+  {
+    "date": "2026-11-06",
+    "requested": 259,
+    "granted": 240,
+    "withdrawn": 5,
+    "expired": 5
+  },
+  {
+    "date": "2026-11-07",
+    "requested": 232,
+    "granted": 219,
+    "withdrawn": 3,
+    "expired": 5
+  },
+  {
+    "date": "2026-11-08",
+    "requested": 433,
+    "granted": 399,
+    "withdrawn": 10,
+    "expired": 10
+  },
+  {
+    "date": "2026-11-09",
+    "requested": 437,
+    "granted": 410,
+    "withdrawn": 10,
+    "expired": 7
+  },
+  {
+    "date": "2026-11-10",
+    "requested": 411,
+    "granted": 384,
+    "withdrawn": 8,
+    "expired": 7
+  },
+  {
+    "date": "2026-11-11",
+    "requested": 443,
+    "granted": 419,
+    "withdrawn": 7,
+    "expired": 9
+  },
+  {
+    "date": "2026-11-12",
+    "requested": 448,
+    "granted": 429,
+    "withdrawn": 10,
+    "expired": 8
+  },
+  {
+    "date": "2026-11-13",
+    "requested": 215,
+    "granted": 205,
+    "withdrawn": 3,
+    "expired": 4
+  },
+  {
+    "date": "2026-11-14",
+    "requested": 234,
+    "granted": 220,
+    "withdrawn": 5,
+    "expired": 4
+  },
+  {
+    "date": "2026-11-15",
+    "requested": 450,
+    "granted": 423,
+    "withdrawn": 11,
+    "expired": 11
+  }
+]

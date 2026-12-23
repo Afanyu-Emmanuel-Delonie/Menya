@@ -18,6 +18,8 @@ import { AlertSeverityBadge, AlertStatusBadge, CategoryTag } from "@/components/
 import { EmptyState } from "@/components/shared/empty-state"
 import type { PlatformAlert } from "@/types/alert"
 
+const PAGE_SIZE = 10
+
 export function AlertsTable({
   alerts,
   onChanged,
@@ -26,6 +28,7 @@ export function AlertsTable({
   onChanged: () => void
 }) {
   const [selected, setSelected] = useState<Set<string>>(new Set())
+  const [pageIndex, setPageIndex] = useState(0)
 
   function toggle(id: string) {
     setSelected((prev) => {
@@ -51,6 +54,10 @@ export function AlertsTable({
     setSelected(new Set())
     onChanged()
   }
+
+  const pageCount = Math.max(1, Math.ceil(alerts.length / PAGE_SIZE))
+  const safePageIndex = Math.min(pageIndex, pageCount - 1)
+  const pageRows = alerts.slice(safePageIndex * PAGE_SIZE, safePageIndex * PAGE_SIZE + PAGE_SIZE)
 
   if (alerts.length === 0) {
     return (
@@ -78,41 +85,93 @@ export function AlertsTable({
         </div>
       ) : null}
 
-      <Table>
-        <TableHeader>
-          <TableRow className="bg-muted/40 hover:bg-muted/40">
-            <TableHead className="w-8">
-              <Checkbox checked={selected.size === alerts.length} onCheckedChange={toggleAll} />
-            </TableHead>
-            <TableHead>Alert</TableHead>
-            <TableHead>Severity</TableHead>
-            <TableHead>Status</TableHead>
-            <TableHead>Triggered</TableHead>
-          </TableRow>
-        </TableHeader>
-        <TableBody>
-          {alerts.map((alert) => (
-            <TableRow key={alert.id}>
-              <TableCell>
-                <Checkbox checked={selected.has(alert.id)} onCheckedChange={() => toggle(alert.id)} />
-              </TableCell>
-              <TableCell>
-                <div className="flex flex-col">
-                  <span className="font-medium text-foreground">{alert.title}</span>
-                  <CategoryTag category={alert.category} />
-                </div>
-              </TableCell>
-              <TableCell>
+      {/* Mobile cards */}
+      <div className="flex flex-col divide-y divide-border md:hidden">
+        {pageRows.map((alert) => (
+          <label key={alert.id} className="flex items-start gap-3 py-3">
+            <Checkbox
+              className="mt-0.5"
+              checked={selected.has(alert.id)}
+              onCheckedChange={() => toggle(alert.id)}
+            />
+            <div className="flex min-w-0 flex-1 flex-col gap-1">
+              <div className="flex items-center justify-between gap-2">
+                <span className="truncate font-medium text-foreground">{alert.title}</span>
+                <span className="shrink-0 text-xs text-muted-foreground">{alert.triggeredAt}</span>
+              </div>
+              <CategoryTag category={alert.category} />
+              <div className="mt-1 flex flex-wrap items-center gap-2">
                 <AlertSeverityBadge severity={alert.severity} />
-              </TableCell>
-              <TableCell>
                 <AlertStatusBadge status={alert.status} />
-              </TableCell>
-              <TableCell className="text-xs text-muted-foreground">{alert.triggeredAt}</TableCell>
+              </div>
+            </div>
+          </label>
+        ))}
+      </div>
+
+      {/* Desktop table */}
+      <div className="hidden overflow-x-auto md:block">
+        <Table>
+          <TableHeader>
+            <TableRow className="bg-muted/40 hover:bg-muted/40">
+              <TableHead className="w-8">
+                <Checkbox checked={selected.size === alerts.length} onCheckedChange={toggleAll} />
+              </TableHead>
+              <TableHead>Alert</TableHead>
+              <TableHead>Severity</TableHead>
+              <TableHead>Status</TableHead>
+              <TableHead>Triggered</TableHead>
             </TableRow>
-          ))}
-        </TableBody>
-      </Table>
+          </TableHeader>
+          <TableBody>
+            {pageRows.map((alert) => (
+              <TableRow key={alert.id}>
+                <TableCell>
+                  <Checkbox checked={selected.has(alert.id)} onCheckedChange={() => toggle(alert.id)} />
+                </TableCell>
+                <TableCell>
+                  <div className="flex flex-col">
+                    <span className="font-medium text-foreground">{alert.title}</span>
+                    <CategoryTag category={alert.category} />
+                  </div>
+                </TableCell>
+                <TableCell>
+                  <AlertSeverityBadge severity={alert.severity} />
+                </TableCell>
+                <TableCell>
+                  <AlertStatusBadge status={alert.status} />
+                </TableCell>
+                <TableCell className="text-xs text-muted-foreground">{alert.triggeredAt}</TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      </div>
+
+      <div className="flex items-center justify-between text-sm text-muted-foreground">
+        <span>
+          Showing {safePageIndex * PAGE_SIZE + 1}–
+          {Math.min(alerts.length, (safePageIndex + 1) * PAGE_SIZE)} of {alerts.length}
+        </span>
+        <div className="flex items-center gap-2">
+          <Button
+            variant="outline"
+            size="sm"
+            disabled={safePageIndex === 0}
+            onClick={() => setPageIndex((p) => Math.max(0, p - 1))}
+          >
+            Previous
+          </Button>
+          <Button
+            variant="outline"
+            size="sm"
+            disabled={safePageIndex >= pageCount - 1}
+            onClick={() => setPageIndex((p) => Math.min(pageCount - 1, p + 1))}
+          >
+            Next
+          </Button>
+        </div>
+      </div>
     </div>
   )
 }

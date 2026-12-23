@@ -69,6 +69,7 @@ export type NewAlertRuleInput = {
   metric: string
   operator: "above" | "below"
   threshold: number
+  duration: number
   severity: AlertSeverity
   channels: AlertChannel[]
 }

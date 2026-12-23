@@ -75,12 +75,12 @@ export default async function AdminDataApisPage() {
       </div>
 
       <div className="grid grid-cols-1 gap-4 xl:grid-cols-3">
-        <div className="min-w-0 rounded-xl border border-border bg-card p-4 xl:col-span-2">
+        <div className="sticky top-16 min-w-0 self-start rounded-xl border border-border bg-card p-4 xl:col-span-2">
           <h2 className="mb-1 text-sm font-semibold text-foreground">Requests, last 30 days</h2>
           <p className="mb-4 text-xs text-muted-foreground">
             See the Usage tab for error rate and a 7/30/90-day breakdown.
           </p>
-          <LineChart data={requestsData} />
+          <LineChart data={requestsData} className="h-[360px] w-full" />
         </div>
         <div className="min-w-0 rounded-xl border border-border bg-card p-4">
           <h2 className="mb-3 text-sm font-semibold text-foreground">Needs attention</h2>

@@ -92,7 +92,7 @@
   --popover: #ffffff;
   --popover-foreground: #0f1a1a;
 
-  --primary: #0d7c77; /* Kivu Teal — 5:1 on white (WCAG AA) */
+  --primary: #0c504e; /* Kivu Teal 800 — distinct from sidebar */
   --primary-foreground: #ffffff;
 
   --secondary: #effaf9;

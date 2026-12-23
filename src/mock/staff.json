@@ -1,0 +1,52 @@
+[
+  {
+    "id": "staff-1",
+    "name": "Gustavo Xavier",
+    "email": "gustavoxavier@mail.com",
+    "role": "super_admin",
+    "status": "active",
+    "initials": "GX",
+    "joinedAt": "02 Jan 2025",
+    "lastActive": "Just now"
+  },
+  {
+    "id": "staff-2",
+    "name": "Amara Diallo",
+    "email": "amara@menya.io",
+    "role": "admin",
+    "status": "active",
+    "initials": "AD",
+    "joinedAt": "14 Mar 2025",
+    "lastActive": "10 min ago"
+  },
+  {
+    "id": "staff-3",
+    "name": "Kwame Asante",
+    "email": "kwame@menya.io",
+    "role": "analyst",
+    "status": "active",
+    "initials": "KA",
+    "joinedAt": "02 Jun 2025",
+    "lastActive": "1 hour ago"
+  },
+  {
+    "id": "staff-4",
+    "name": "Fatima Nkosi",
+    "email": "fatima@menya.io",
+    "role": "support",
+    "status": "active",
+    "initials": "FN",
+    "joinedAt": "21 Aug 2025",
+    "lastActive": "Yesterday"
+  },
+  {
+    "id": "staff-5",
+    "name": "Jean Bosco Habimana",
+    "email": "jeanbosco@menya.io",
+    "role": "support",
+    "status": "invited",
+    "initials": "JH",
+    "joinedAt": "—",
+    "lastActive": "Never"
+  }
+]
