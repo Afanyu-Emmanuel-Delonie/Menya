@@ -86,7 +86,7 @@ export function InviteStaffSheet() {
         <SheetHeader>
           <SheetTitle>Invite staff</SheetTitle>
           <SheetDescription>
-            They'll get an email invite. Access follows the role's permissions below.
+            They&apos;ll get an email invite. Access follows the role&apos;s permissions below.
           </SheetDescription>
         </SheetHeader>
 
