@@ -1,5 +1,5 @@
 import * as React from "react"
-import { ArrowDownRight, ArrowUpRight } from "lucide-react"
+import { IconArrowDownRight, IconArrowUpRight } from "@tabler/icons-react"
 import { cn } from "cn"
 
 export type StatDelta = {
@@ -62,9 +62,9 @@ export function StatCard({
           )}
         >
           {delta.direction === "up" ? (
-            <ArrowUpRight className="size-3" />
+            <IconArrowUpRight className="size-3" />
           ) : (
-            <ArrowDownRight className="size-3" />
+            <IconArrowDownRight className="size-3" />
           )}
           {delta.value}
         </span>

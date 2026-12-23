@@ -1,14 +1,4 @@
-import {
-  LayoutGrid,
-  Users,
-  ShieldCheck,
-  Upload,
-  FileText,
-  Package,
-  UserCog,
-  Settings,
-  CircleHelp,
-} from "lucide-react"
+import { IconLayoutGrid, IconUsers, IconShieldCheck, IconUpload, IconFileText, IconPackage, IconUserCog, IconSettings, IconHelpCircle } from "@tabler/icons-react"
 
 import { can } from "@/lib/roles"
 import type { InstitutionRole } from "@/lib/auth/mock-users"
@@ -29,28 +19,28 @@ export function institutionNav(
   const people = institutionKindConfig[type].people
 
   const items: NavItem[] = [
-    { title: "Dashboard", url: `/${type}/dashboard`, icon: LayoutGrid },
-    { title: people, url: `/${type}/customers`, icon: Users },
+    { title: "Dashboard", url: `/${type}/dashboard`, icon: IconLayoutGrid },
+    { title: people, url: `/${type}/customers`, icon: IconUsers },
     {
       title: "Consent Requests",
       url: `/${type}/consent`,
-      icon: ShieldCheck,
+      icon: IconShieldCheck,
       badge: counts.consentPending,
     },
-    { title: "Data Uploads", url: `/${type}/uploads`, icon: Upload },
+    { title: "Data Uploads", url: `/${type}/uploads`, icon: IconUpload },
     {
       title: "Loan Applications",
       url: `/${type}/applications`,
-      icon: FileText,
+      icon: IconFileText,
       badge: counts.applicationsNew,
     },
   ]
 
   if (can(role, "products")) {
-    items.push({ title: "Loan Products", url: `/${type}/products`, icon: Package })
+    items.push({ title: "Loan Products", url: `/${type}/products`, icon: IconPackage })
   }
   if (can(role, "team")) {
-    items.push({ title: "Team", url: `/${type}/team`, icon: UserCog })
+    items.push({ title: "Team", url: `/${type}/team`, icon: IconUserCog })
   }
 
   return [{ items }]
@@ -58,8 +48,8 @@ export function institutionNav(
 
 export function institutionFooterNav(type: InstitutionKind): NavItem[] {
   return [
-    { title: "Settings", url: `/${type}/settings`, icon: Settings },
-    { title: "Help", url: `/${type}/help`, icon: CircleHelp },
+    { title: "Settings", url: `/${type}/settings`, icon: IconSettings },
+    { title: "Help", url: `/${type}/help`, icon: IconHelpCircle },
   ]
 }
 

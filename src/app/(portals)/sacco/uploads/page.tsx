@@ -1,4 +1,4 @@
-import { Upload } from "lucide-react"
+import { IconUpload } from "@tabler/icons-react"
 import { ComingSoonPage } from "@/components/shared/coming-soon-page"
 
 export default function SaccoUploadsPage() {
@@ -6,7 +6,7 @@ export default function SaccoUploadsPage() {
     <ComingSoonPage
       title="Data Uploads"
       subtitle="Batches of member data sent to Menya for scoring."
-      icon={Upload}
+      icon={IconUpload}
     />
   )
 }

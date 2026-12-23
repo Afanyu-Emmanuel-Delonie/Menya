@@ -1,12 +1,5 @@
-import { ShieldCheck } from "lucide-react"
-import { ComingSoonPage } from "@/components/shared/coming-soon-page"
+import { ConsentRequestsPage } from "@/features/institution/pages/consent-requests-page"
 
 export default function BankConsentPage() {
-  return (
-    <ComingSoonPage
-      title="Consent Requests"
-      subtitle="Requests to access customer data, and whether they were accepted."
-      icon={ShieldCheck}
-    />
-  )
+  return <ConsentRequestsPage type="bank" />
 }

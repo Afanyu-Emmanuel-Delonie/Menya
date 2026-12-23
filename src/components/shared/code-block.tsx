@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { Check, Copy } from "lucide-react"
+import { IconCheck, IconCopy } from "@tabler/icons-react"
 
 import { Button } from "@/components/ui/button"
 import { cn } from "cn"
@@ -20,7 +20,7 @@ export function CodeBlock({ code, label, className }: { code: string; label?: st
       <div className="flex items-center justify-between gap-2 border-b border-border px-3 py-1.5">
         <span className="text-xs font-medium text-muted-foreground">{label}</span>
         <Button variant="ghost" size="icon-xs" onClick={handleCopy}>
-          {copied ? <Check className="text-success" /> : <Copy />}
+          {copied ? <IconCheck className="text-success" /> : <IconCopy />}
           <span className="sr-only">Copy</span>
         </Button>
       </div>

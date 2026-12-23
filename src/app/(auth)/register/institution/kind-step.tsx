@@ -1,16 +1,16 @@
 "use client"
 
 import { useState } from "react"
-import { Landmark, Users } from "lucide-react"
+import { IconBuildingBank, IconUsers } from "@tabler/icons-react"
 import { cn } from "cn"
 
 import { Button } from "@/components/ui/button"
 import { institutionKindConfig } from "@/features/institution/config"
 import type { InstitutionKind } from "@/types/registration"
 
-const icons: Record<InstitutionKind, typeof Landmark> = {
-  bank: Landmark,
-  sacco: Users,
+const icons: Record<InstitutionKind, typeof IconBuildingBank> = {
+  bank: IconBuildingBank,
+  sacco: IconUsers,
 }
 
 export function KindStep({

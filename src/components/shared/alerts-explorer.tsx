@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react"
 import { useRouter } from "next/navigation"
-import { LayoutList, Search, Table2 } from "lucide-react"
+import { IconLayoutList, IconSearch, IconTable } from "@tabler/icons-react"
 
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -79,7 +79,7 @@ export function AlertsExplorer({ alerts }: { alerts: PlatformAlert[] }) {
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center gap-2">
         <div className="relative max-w-xs flex-1">
-          <Search className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
+          <IconSearch className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
           <Input
             placeholder="Search alerts"
             className="h-10 pl-8"
@@ -140,7 +140,7 @@ export function AlertsExplorer({ alerts }: { alerts: PlatformAlert[] }) {
             variant={view === "feed" ? "secondary" : "ghost"}
             onClick={() => setView("feed")}
           >
-            <LayoutList />
+            <IconLayoutList />
             <span className="sr-only">Feed view</span>
           </Button>
           <Button
@@ -148,7 +148,7 @@ export function AlertsExplorer({ alerts }: { alerts: PlatformAlert[] }) {
             variant={view === "table" ? "secondary" : "ghost"}
             onClick={() => setView("table")}
           >
-            <Table2 />
+            <IconTable />
             <span className="sr-only">Table view</span>
           </Button>
         </div>

@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { Pencil } from "lucide-react"
+import { IconPencil } from "@tabler/icons-react"
 
 import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
@@ -51,7 +51,7 @@ function SummarySection({
           onClick={() => onEdit(stepIndex)}
           className="flex items-center gap-1 text-xs font-medium text-primary hover:underline"
         >
-          <Pencil className="size-3" />
+          <IconPencil className="size-3" />
           Edit
         </button>
       </div>

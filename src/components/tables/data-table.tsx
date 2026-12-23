@@ -7,7 +7,7 @@ import {
   type ColumnDef,
   type RowData,
 } from "@tanstack/react-table"
-import { Inbox } from "lucide-react"
+import { IconInbox } from "@tabler/icons-react"
 
 import { EmptyState } from "@/components/shared/empty-state"
 import {
@@ -45,7 +45,7 @@ export function DataTable<TData extends RowData>({
   })
 
   if (data.length === 0) {
-    return <EmptyState icon={Inbox} title={emptyTitle} description={emptyDescription} />
+    return <EmptyState icon={IconInbox} title={emptyTitle} description={emptyDescription} />
   }
 
   return (

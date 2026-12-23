@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react"
 import Link from "next/link"
-import { Check, X } from "lucide-react"
+import { IconCheck, IconX } from "@tabler/icons-react"
 
 import { Button } from "@/components/ui/button"
 import type { InstitutionKind } from "@/types/registration"
@@ -72,7 +72,7 @@ export function GetStartedChecklist({ type, institutionId }: { type: Institution
           </p>
         </div>
         <Button variant="ghost" size="icon-sm" aria-label="Dismiss" onClick={dismiss}>
-          <X className="size-4" />
+          <IconX className="size-4" />
         </Button>
       </div>
 
@@ -90,7 +90,7 @@ export function GetStartedChecklist({ type, institutionId }: { type: Institution
                   : "border-border text-transparent"
               }`}
             >
-              <Check className="size-3" />
+              <IconCheck className="size-3" />
             </button>
             <Link
               href={item.href}

@@ -1,6 +1,6 @@
 "use client"
 
-import { Search } from "lucide-react"
+import { IconSearch } from "@tabler/icons-react"
 
 import { SidebarTrigger } from "@/components/ui/sidebar"
 import { Input } from "@/components/ui/input"
@@ -23,7 +23,7 @@ export function SiteHeader({
       <SidebarTrigger className="-ml-1 text-muted-foreground hover:text-foreground" />
 
       <div className="relative max-w-xs flex-1">
-        <Search className="pointer-events-none absolute top-1/2 left-3 size-3.5 -translate-y-1/2 text-muted-foreground" />
+        <IconSearch className="pointer-events-none absolute top-1/2 left-3 size-3.5 -translate-y-1/2 text-muted-foreground" />
         <Input
           placeholder="Search…"
           className="h-10 rounded-full border-border bg-muted pl-9 text-sm shadow-none focus-visible:bg-background"

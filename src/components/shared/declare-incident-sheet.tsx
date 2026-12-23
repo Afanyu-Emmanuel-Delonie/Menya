@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useForm } from "react-hook-form"
 import { toast } from "sonner"
-import { Siren } from "lucide-react"
+import { IconSos } from "@tabler/icons-react"
 
 import { Button } from "@/components/ui/button"
 import {
@@ -57,7 +57,7 @@ export function DeclareIncidentSheet() {
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger render={<Button className="h-10" />}>
-        <Siren />
+        <IconSos />
         Declare incident
       </SheetTrigger>
       <SheetContent>

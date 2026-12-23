@@ -1,11 +1,11 @@
-import type { LucideIcon } from "lucide-react"
+import type { TablerIcon } from "@tabler/icons-react"
 
 export function EmptyState({
   icon: Icon,
   title,
   description,
 }: {
-  icon: LucideIcon
+  icon: TablerIcon
   title: string
   description: string
 }) {

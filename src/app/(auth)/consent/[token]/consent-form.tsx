@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { CheckCircle2, ShieldCheck, TimerOff, TriangleAlert, XCircle } from "lucide-react"
+import { IconCircleCheck, IconShieldCheck, IconHourglassOff, IconAlertTriangle, IconCircleX } from "@tabler/icons-react"
 import { toast } from "sonner"
 
 import { AuthShell } from "@/components/auth/auth-shell"
@@ -33,7 +33,7 @@ export function ConsentForm({ token, expired }: { token: string; expired: boolea
       <AuthShell title="This link has expired" subtitle="">
         <div className="flex flex-col items-center gap-4 text-center">
           <span className="flex size-14 items-center justify-center rounded-full bg-muted text-muted-foreground">
-            <TimerOff className="size-7" />
+            <IconHourglassOff className="size-7" />
           </span>
           <p className="text-sm text-muted-foreground">
             Ask {demoConsentRequest.requestedBy} to send a new request.
@@ -68,7 +68,7 @@ export function ConsentForm({ token, expired }: { token: string; expired: boolea
         <div className="flex flex-col gap-4">
           {error ? (
             <Alert variant="destructive">
-              <TriangleAlert />
+              <IconAlertTriangle />
               <AlertDescription>{error}</AlertDescription>
             </Alert>
           ) : null}
@@ -104,7 +104,7 @@ export function ConsentForm({ token, expired }: { token: string; expired: boolea
           <div className="rounded-xl border border-border bg-muted/40 p-4">
             <div className="flex items-center gap-3">
               <span className="flex size-10 items-center justify-center rounded-full bg-kivu-100 text-kivu-700">
-                <ShieldCheck className="size-5" />
+                <IconShieldCheck className="size-5" />
               </span>
               <div>
                 <p className="text-sm font-medium text-foreground">{demoConsentRequest.institutionName}</p>
@@ -152,7 +152,7 @@ export function ConsentForm({ token, expired }: { token: string; expired: boolea
               : "flex size-14 items-center justify-center rounded-full bg-muted text-muted-foreground"
           }
         >
-          {accepted ? <CheckCircle2 className="size-7" /> : <XCircle className="size-7" />}
+          {accepted ? <IconCircleCheck className="size-7" /> : <IconCircleX className="size-7" />}
         </span>
         <p className="text-sm text-muted-foreground">
           {accepted

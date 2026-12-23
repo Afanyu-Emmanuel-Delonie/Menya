@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { MoreHorizontal } from "lucide-react"
+import { IconDots } from "@tabler/icons-react"
 
 import { Button } from "@/components/ui/button"
 import {
@@ -35,7 +35,7 @@ export function StaffRowActions({ staff }: { staff: StaffMember }) {
   if (staff.role === "super_admin") {
     return (
       <Button variant="ghost" size="icon-sm" disabled>
-        <MoreHorizontal />
+        <IconDots />
         <span className="sr-only">No actions — this is the Super Admin</span>
       </Button>
     )
@@ -81,7 +81,7 @@ export function StaffRowActions({ staff }: { staff: StaffMember }) {
     <>
       <DropdownMenu>
         <DropdownMenuTrigger render={<Button variant="ghost" size="icon-sm" />}>
-          <MoreHorizontal />
+          <IconDots />
           <span className="sr-only">Actions</span>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">

@@ -1,4 +1,4 @@
-import { Check } from "lucide-react"
+import { IconCheck } from "@tabler/icons-react"
 import { cn } from "cn"
 
 export type TimelineTone = "neutral" | "positive" | "warning" | "negative"
@@ -37,7 +37,7 @@ export function StatusTimeline({
                   !isDone && !isCurrent && "bg-muted text-muted-foreground",
                 )}
               >
-                {isDone ? <Check className="size-3" /> : null}
+                {isDone ? <IconCheck className="size-3" /> : null}
               </span>
               {!isLast ? (
                 <span className={cn("w-px flex-1", isDone ? "bg-primary" : "bg-border")} />

@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { ChevronDown, ChevronRight } from "lucide-react"
+import { IconChevronDown, IconChevronRight } from "@tabler/icons-react"
 import { cn } from "cn"
 
 import { Badge } from "@/components/ui/badge"
@@ -36,9 +36,9 @@ export function EndpointCatalogue({ endpoints }: { endpoints: ApiEndpointDoc[] }
               onClick={() => setOpenPath(isOpen ? null : endpoint.path)}
             >
               {isOpen ? (
-                <ChevronDown className="mt-1 size-4 shrink-0 text-muted-foreground" />
+                <IconChevronDown className="mt-1 size-4 shrink-0 text-muted-foreground" />
               ) : (
-                <ChevronRight className="mt-1 size-4 shrink-0 text-muted-foreground" />
+                <IconChevronRight className="mt-1 size-4 shrink-0 text-muted-foreground" />
               )}
               <MethodBadge method={endpoint.method} />
               <div className="flex min-w-0 flex-1 flex-col gap-0.5">

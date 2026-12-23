@@ -1,4 +1,4 @@
-import { ShieldAlert } from "lucide-react"
+import { IconShieldExclamation } from "@tabler/icons-react"
 
 import { GeneralSettingsForm } from "@/components/shared/general-settings-form"
 import { InviteStaffSheet } from "@/components/shared/invite-staff-sheet"
@@ -59,7 +59,7 @@ export default async function AdminSettingsPage() {
       </div>
 
       <div className="flex items-start gap-2.5 rounded-xl border border-warning/30 bg-warning/10 px-3.5 py-3 text-sm">
-        <ShieldAlert className="mt-0.5 size-4 shrink-0 text-warning" />
+        <IconShieldExclamation className="mt-0.5 size-4 shrink-0 text-warning" />
         <p className="text-foreground">
           This page is restricted to the Super Admin. Admin, Analyst and Support staff don&apos;t
           see it — their own access across Menya is set from the Role access table below.

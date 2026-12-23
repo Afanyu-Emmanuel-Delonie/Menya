@@ -6,7 +6,7 @@ import { zodResolver } from "@hookform/resolvers/zod"
 import { Controller, useForm } from "react-hook-form"
 import { toast } from "sonner"
 import { z } from "zod"
-import { KeyRound, Plus, TriangleAlert } from "lucide-react"
+import { IconKey, IconPlus, IconAlertTriangle } from "@tabler/icons-react"
 
 import { Button } from "@/components/ui/button"
 import { CodeBlock } from "@/components/shared/code-block"
@@ -83,7 +83,7 @@ export function CreateApiKeyDialog({ institutions }: { institutions: Institution
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogTrigger render={<Button />}>
-        <Plus />
+        <IconPlus />
         Create key
       </DialogTrigger>
       <DialogContent>
@@ -97,7 +97,7 @@ export function CreateApiKeyDialog({ institutions }: { institutions: Institution
             </DialogHeader>
             <CodeBlock code={created.fullKey} label={created.key.label} />
             <div className="flex items-start gap-2 rounded-lg border border-warning/20 bg-warning/5 p-3 text-xs text-warning">
-              <TriangleAlert className="mt-0.5 size-3.5 shrink-0" />
+              <IconAlertTriangle className="mt-0.5 size-3.5 shrink-0" />
               Store this key securely. If it&apos;s lost, revoke it and create a new one.
             </div>
             <DialogFooter>
@@ -167,7 +167,7 @@ export function CreateApiKeyDialog({ institutions }: { institutions: Institution
 
               <DialogFooter>
                 <Button type="submit" disabled={isSubmitting}>
-                  <KeyRound />
+                  <IconKey />
                   {isSubmitting ? "Creating…" : "Create key"}
                 </Button>
               </DialogFooter>

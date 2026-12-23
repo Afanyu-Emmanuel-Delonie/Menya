@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { CircleCheck } from "lucide-react"
+import { IconCircleCheck } from "@tabler/icons-react"
 import { toast } from "sonner"
 
 import { Button } from "@/components/ui/button"
@@ -62,7 +62,7 @@ export function AlertsTable({
   if (alerts.length === 0) {
     return (
       <EmptyState
-        icon={CircleCheck}
+        icon={IconCircleCheck}
         title="All clear — no open alerts"
         description="Nothing matches these filters right now."
       />

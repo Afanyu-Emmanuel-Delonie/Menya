@@ -1,4 +1,4 @@
-import { ArrowDownRight, ArrowUpRight } from "lucide-react"
+import { IconArrowDownRight, IconArrowUpRight } from "@tabler/icons-react"
 import { cn } from "cn"
 
 import type { ExplainabilityFactor } from "@/types/models"
@@ -16,9 +16,9 @@ export function ExplainabilityList({ factors }: { factors: ExplainabilityFactor[
             <div className="flex items-center justify-between gap-2 text-sm">
               <span className="flex items-center gap-1.5 text-foreground">
                 {positive ? (
-                  <ArrowUpRight className="size-3.5 shrink-0 text-success" />
+                  <IconArrowUpRight className="size-3.5 shrink-0 text-success" />
                 ) : (
-                  <ArrowDownRight className="size-3.5 shrink-0 text-destructive" />
+                  <IconArrowDownRight className="size-3.5 shrink-0 text-destructive" />
                 )}
                 {factor.factor}
               </span>

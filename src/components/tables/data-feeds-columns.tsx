@@ -1,7 +1,7 @@
 "use client"
 
 import type { ColumnDef } from "@tanstack/react-table"
-import { Eye, MoreHorizontal, RotateCw } from "lucide-react"
+import { IconEye, IconDots, IconRotateClockwise } from "@tabler/icons-react"
 
 import { Button } from "@/components/ui/button"
 import {
@@ -70,17 +70,17 @@ export function makeDataFeedsColumns(
         <div className="flex justify-end">
           <DropdownMenu>
             <DropdownMenuTrigger render={<Button variant="ghost" size="icon-sm" />}>
-              <MoreHorizontal />
+              <IconDots />
               <span className="sr-only">Actions</span>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
               <DropdownMenuItem onClick={() => onViewLog(row.original)}>
-                <Eye />
+                <IconEye />
                 View log
               </DropdownMenuItem>
               {row.original.status !== "success" ? (
                 <DropdownMenuItem onClick={() => onRetry(row.original)}>
-                  <RotateCw />
+                  <IconRotateClockwise />
                   Retry
                 </DropdownMenuItem>
               ) : null}

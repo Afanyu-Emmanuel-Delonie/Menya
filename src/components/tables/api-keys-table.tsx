@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { MoreHorizontal, ShieldOff } from "lucide-react"
+import { IconDots, IconShieldOff } from "@tabler/icons-react"
 
 import { Button } from "@/components/ui/button"
 import {
@@ -21,7 +21,7 @@ import {
 import { ApiKeyStatusBadge, EnvironmentBadge } from "@/components/shared/data-apis-badges"
 import { EmptyState } from "@/components/shared/empty-state"
 import { RevokeApiKeyDialog } from "@/components/shared/revoke-api-key-dialog"
-import { KeyRound } from "lucide-react"
+import { IconKey } from "@tabler/icons-react"
 import type { ApiKey } from "@/types/data-apis"
 
 export function ApiKeysTable({ data }: { data: ApiKey[] }) {
@@ -31,7 +31,7 @@ export function ApiKeysTable({ data }: { data: ApiKey[] }) {
   if (data.length === 0) {
     return (
       <EmptyState
-        icon={KeyRound}
+        icon={IconKey}
         title="No API keys yet"
         description="Create a key to let an institution connect to Menya's API."
       />
@@ -82,7 +82,7 @@ export function ApiKeysTable({ data }: { data: ApiKey[] }) {
                   <div className="flex justify-end">
                     <DropdownMenu>
                       <DropdownMenuTrigger render={<Button variant="ghost" size="icon-sm" />}>
-                        <MoreHorizontal />
+                        <IconDots />
                         <span className="sr-only">Actions</span>
                       </DropdownMenuTrigger>
                       <DropdownMenuContent align="end">
@@ -93,7 +93,7 @@ export function ApiKeysTable({ data }: { data: ApiKey[] }) {
                             setOpen(true)
                           }}
                         >
-                          <ShieldOff />
+                          <IconShieldOff />
                           Revoke
                         </DropdownMenuItem>
                       </DropdownMenuContent>

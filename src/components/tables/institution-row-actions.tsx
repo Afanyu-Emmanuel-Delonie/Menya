@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import Link from "next/link"
-import { Eye, MoreHorizontal } from "lucide-react"
+import { IconEye, IconDots } from "@tabler/icons-react"
 
 import { Button } from "@/components/ui/button"
 import {
@@ -44,12 +44,12 @@ export function InstitutionRowActions({ institution }: { institution: Institutio
     <>
       <DropdownMenu>
         <DropdownMenuTrigger render={<Button variant="ghost" size="icon-sm" />}>
-          <MoreHorizontal />
+          <IconDots />
           <span className="sr-only">Actions</span>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">
           <DropdownMenuItem render={<Link href={`/admin/institutions/${institution.id}`} />}>
-            <Eye />
+            <IconEye />
             View
           </DropdownMenuItem>
           <DropdownMenuSeparator />

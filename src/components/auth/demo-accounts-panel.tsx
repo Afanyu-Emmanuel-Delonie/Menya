@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { ChevronDown } from "lucide-react"
+import { IconChevronDown } from "@tabler/icons-react"
 
 import { cn } from "@/lib/utils"
 
@@ -23,7 +23,7 @@ export function DemoAccountsPanel({ accounts }: { accounts: DemoAccount[] }) {
         aria-expanded={open}
       >
         Demo accounts
-        <ChevronDown className={cn("size-4 text-muted-foreground transition-transform", open && "rotate-180")} />
+        <IconChevronDown className={cn("size-4 text-muted-foreground transition-transform", open && "rotate-180")} />
       </button>
       {open ? (
         <div className="flex flex-col gap-1 border-t border-border px-2 pt-2 pb-2">

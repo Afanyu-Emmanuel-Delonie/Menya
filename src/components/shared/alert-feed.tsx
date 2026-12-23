@@ -1,4 +1,4 @@
-import { CircleCheck } from "lucide-react"
+import { IconCircleCheck } from "@tabler/icons-react"
 
 import { AlertFeedCard } from "@/components/shared/alert-feed-card"
 import { EmptyState } from "@/components/shared/empty-state"
@@ -48,7 +48,7 @@ export function AlertFeed({
   if (sections.length === 0) {
     return (
       <EmptyState
-        icon={CircleCheck}
+        icon={IconCircleCheck}
         title="All clear — no open alerts"
         description="Nothing matches these filters right now."
       />

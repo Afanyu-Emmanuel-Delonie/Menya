@@ -1,7 +1,7 @@
 "use client"
 
 import Link from "next/link"
-import { CircleCheck, Clock } from "lucide-react"
+import { IconCircleCheck, IconClock } from "@tabler/icons-react"
 
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { EmptyState } from "@/components/shared/empty-state"
@@ -24,7 +24,7 @@ export function IncidentsTable({ incidents }: { incidents: Incident[] }) {
   if (incidents.length === 0) {
     return (
       <EmptyState
-        icon={CircleCheck}
+        icon={IconCircleCheck}
         title="No incidents"
         description="Declared incidents will show up here."
       />
@@ -53,7 +53,7 @@ export function IncidentsTable({ incidents }: { incidents: Incident[] }) {
               <IncidentStatusBadge status={incident.status} />
             </div>
             <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
-              <Clock className="size-3.5" />
+              <IconClock className="size-3.5" />
               <span className="font-mono tabular-nums">
                 {durationSince(incident.startedAt, incident.resolvedAt, NOW)}
               </span>

@@ -1,4 +1,4 @@
-import { Check } from "lucide-react"
+import { IconCheck } from "@tabler/icons-react"
 import { cn } from "cn"
 
 export function Stepper({
@@ -27,7 +27,7 @@ export function Stepper({
                 )}
                 aria-current={isCurrent ? "step" : undefined}
               >
-                {isComplete ? <Check className="size-4" /> : index + 1}
+                {isComplete ? <IconCheck className="size-4" /> : index + 1}
               </span>
               <span
                 className={cn(

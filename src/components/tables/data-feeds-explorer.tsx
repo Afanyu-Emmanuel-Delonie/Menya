@@ -3,7 +3,7 @@
 import { useCallback, useMemo, useState } from "react"
 import { useRouter } from "next/navigation"
 import { flexRender, tableFeatures, useTable } from "@tanstack/react-table"
-import { Eye, Inbox, MoreHorizontal, RotateCw } from "lucide-react"
+import { IconEye, IconInbox, IconDots, IconRotateClockwise } from "@tabler/icons-react"
 import { toast } from "sonner"
 
 import { Button } from "@/components/ui/button"
@@ -163,7 +163,7 @@ export function DataFeedsExplorer({ data }: { data: DataFeedRun[] }) {
 
       {filtered.length === 0 ? (
         <EmptyState
-          icon={Inbox}
+          icon={IconInbox}
           title="No upload runs match"
           description="Try clearing the status, source or institution filters."
         />
@@ -180,17 +180,17 @@ export function DataFeedsExplorer({ data }: { data: DataFeedRun[] }) {
                   </div>
                   <DropdownMenu>
                     <DropdownMenuTrigger render={<Button variant="ghost" size="icon-sm" />}>
-                      <MoreHorizontal />
+                      <IconDots />
                       <span className="sr-only">Actions</span>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end">
                       <DropdownMenuItem onClick={() => handleViewLog(feed)}>
-                        <Eye />
+                        <IconEye />
                         View log
                       </DropdownMenuItem>
                       {feed.status !== "success" ? (
                         <DropdownMenuItem onClick={() => handleRetry(feed)}>
-                          <RotateCw />
+                          <IconRotateClockwise />
                           Retry
                         </DropdownMenuItem>
                       ) : null}
