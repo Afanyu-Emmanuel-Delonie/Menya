@@ -30,6 +30,8 @@ export type SignedInUser = {
   groupId?: string
   groupName?: string
   pendingApproval?: boolean
+  branchId?: string
+  approvalLimitRwf?: number
 }
 
 export type RegisterFlow = "register_group" | "join_group" | "reset_pin"
@@ -67,6 +69,8 @@ function toSignedInUser(user: DemoUser): SignedInUser {
     groupId: user.groupId,
     groupName: user.groupName,
     pendingApproval: user.pendingApproval,
+    branchId: user.branchId,
+    approvalLimitRwf: user.approvalLimitRwf,
   }
 }
 

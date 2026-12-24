@@ -8,6 +8,7 @@ import type {
   ApiKey,
   ApiUsageSummary,
   DataFeedRun,
+  FeedSource,
   NewApiKeyInput,
   NewApiKeyResult,
 } from "@/types/data-apis"
@@ -37,6 +38,36 @@ export async function retryDataFeed(id: string): Promise<DataFeedRun> {
     minute: "2-digit",
   })
   feed.errorMessage = null
+  return feed
+}
+
+let nextFeedId = dataFeeds.length + 1
+
+export async function addDataFeed(input: {
+  institutionId: string
+  institutionName: string
+  source: FeedSource
+  records: number
+}): Promise<DataFeedRun> {
+  const now = new Date().toLocaleString("en-GB", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+  })
+  const feed: DataFeedRun = {
+    id: `feed-${nextFeedId++}`,
+    institutionId: input.institutionId,
+    institutionName: input.institutionName,
+    source: input.source,
+    scheduledAt: now,
+    completedAt: now,
+    records: input.records,
+    status: "success",
+    errorMessage: null,
+  }
+  dataFeeds.unshift(feed)
   return feed
 }
 

@@ -4,27 +4,31 @@ import { useEffect, useState } from "react"
 import Link from "next/link"
 import { useRouter, useSearchParams } from "next/navigation"
 import { toast } from "sonner"
-import { IconArrowLeft, IconShieldOff } from "@tabler/icons-react"
+import { IconArrowLeft, IconShieldOff, IconTrendingUp, IconTrendingDown, IconAlertTriangle } from "@tabler/icons-react"
 
 import { PageHeader } from "@/components/shared/page-header"
 import { EmptyState } from "@/components/shared/empty-state"
-import { StatusBadge, type StatusTone } from "@/components/shared/status-badge"
+import { ApplicationStatusBadge } from "@/components/shared/application-badges"
 import { CustomerConsentBadge, ScopeTag } from "@/components/shared/consent-badges"
 import { RiskTag, ScoreBadge } from "@/components/shared/score-badge"
+import { StatusBadge } from "@/components/shared/status-badge"
 import { LineChart } from "@/components/charts/line-chart"
 import { ExplainabilityList } from "@/components/charts/explainability-list"
 import { Button } from "@/components/ui/button"
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs"
+import { cn } from "cn"
 import { ConsentRequestSheet } from "@/features/institution/consent-request-sheet"
 import { AssignOfficerDialog } from "@/features/institution/assign-officer-dialog"
 import { institutionKindConfig } from "@/features/institution/config"
 import { getCustomerDetail } from "@/lib/data/institution-customers"
+import { getCustomerPortfolio } from "@/lib/data/customer-portfolio"
 import { DEMO_USERS } from "@/lib/auth/mock-users"
 import { useAuth } from "@/lib/auth/use-auth"
 import type {
   BehaviourLevel,
-  CustomerApplicationStatus,
   CustomerDetail,
+  CustomerPortfolio,
+  LoanStatus,
 } from "@/types/customer"
 import type { InstitutionKind } from "@/types/registration"
 
@@ -38,20 +42,26 @@ const behaviourToneClass: Record<BehaviourLevel, string> = {
   weak: "text-destructive",
 }
 
-const applicationStatusConfig: Record<CustomerApplicationStatus, { label: string; tone: StatusTone }> = {
-  submitted: { label: "Submitted", tone: "neutral" },
-  in_review: { label: "In review", tone: "info" },
-  approved: { label: "Approved", tone: "positive" },
-  declined: { label: "Declined", tone: "negative" },
+const loanStatusTone: Record<LoanStatus, "positive" | "warning" | "negative"> = {
+  on_track: "positive",
+  watch: "warning",
+  late: "negative",
 }
 
-type TabKey = "overview" | "products" | "applications" | "sources" | "consent"
+const loanStatusLabel: Record<LoanStatus, string> = {
+  on_track: "On track",
+  watch: "Watch",
+  late: "Late",
+}
+
+type TabKey = "overview" | "products" | "applications" | "sources" | "portfolio" | "consent"
 
 const TAB_LABELS: Record<TabKey, string> = {
   overview: "Overview",
   products: "Recommended products",
   applications: "Applications",
   sources: "Data sources",
+  portfolio: "Portfolio",
   consent: "Consent",
 }
 
@@ -60,11 +70,13 @@ export function CustomerDetailPage({ type, id }: { type: InstitutionKind; id: st
   const router = useRouter()
   const searchParams = useSearchParams()
   const [customer, setCustomer] = useState<CustomerDetail | null | undefined>(undefined)
+  const [portfolio, setPortfolio] = useState<CustomerPortfolio | null>(null)
   const [consentSheetOpen, setConsentSheetOpen] = useState(false)
   const [assignOpen, setAssignOpen] = useState(false)
 
   const people = institutionKindConfig[type].people
   const isAdmin = user?.role === "admin"
+  const isLoanOfficer = user?.role === "loan_officer"
   const tab = (searchParams.get("tab") as TabKey) || "overview"
 
   useEffect(() => {
@@ -73,7 +85,8 @@ export function CustomerDetailPage({ type, id }: { type: InstitutionKind; id: st
       return
     }
     setCustomer(getCustomerDetail(user.institutionId, type, id) ?? null)
-  }, [user?.institutionId, type, id])
+    setPortfolio(user.role === "loan_officer" ? getCustomerPortfolio(user.institutionId, type, id) : null)
+  }, [user?.institutionId, user?.role, type, id])
 
   function setTab(next: TabKey) {
     const params = new URLSearchParams(searchParams.toString())
@@ -193,7 +206,10 @@ export function CustomerDetailPage({ type, id }: { type: InstitutionKind; id: st
 
       <Tabs value={hasAccess ? tab : "consent"} onValueChange={(v) => hasAccess && setTab(v as TabKey)}>
         <TabsList>
-          {(hasAccess ? (Object.keys(TAB_LABELS) as TabKey[]) : (["consent"] as TabKey[])).map((key) => (
+          {(hasAccess
+            ? (Object.keys(TAB_LABELS) as TabKey[]).filter((key) => key !== "portfolio" || isLoanOfficer)
+            : (["consent"] as TabKey[])
+          ).map((key) => (
             <TabsTrigger key={key} value={key}>
               {TAB_LABELS[key]}
             </TabsTrigger>
@@ -252,16 +268,13 @@ export function CustomerDetailPage({ type, id }: { type: InstitutionKind; id: st
                 <ul className="flex flex-col divide-y divide-border rounded-xl border border-border bg-card">
                   {customer.applications.map((app) => (
                     <li key={app.id} className="flex items-center justify-between gap-2 p-4">
-                      <div className="flex flex-col gap-0.5">
+                      <Link href={`/${type}/applications/${app.id}`} className="flex flex-col gap-0.5 hover:underline">
                         <span className="text-sm font-medium text-foreground">{app.productName}</span>
                         <span className="font-mono text-xs text-muted-foreground">{formatRwf(app.amount)}</span>
-                      </div>
+                      </Link>
                       <div className="flex items-center gap-3">
                         <span className="text-xs text-muted-foreground">{app.submittedAt}</span>
-                        <StatusBadge
-                          label={applicationStatusConfig[app.status].label}
-                          tone={applicationStatusConfig[app.status].tone}
-                        />
+                        <ApplicationStatusBadge status={app.status} />
                       </div>
                     </li>
                   ))}
@@ -285,6 +298,11 @@ export function CustomerDetailPage({ type, id }: { type: InstitutionKind; id: st
               </ul>
             </TabsContent>
 
+            {isLoanOfficer ? (
+              <TabsContent value="portfolio">
+                <PortfolioTab portfolio={portfolio} customerFirstName={customer.name.split(" ")[0]} />
+              </TabsContent>
+            ) : null}
           </>
         ) : null}
 
@@ -312,6 +330,98 @@ export function CustomerDetailPage({ type, id }: { type: InstitutionKind; id: st
           toast.success(`${customer.name} assigned to ${name}`)
         }}
       />
+    </div>
+  )
+}
+
+function PortfolioTab({
+  portfolio,
+  customerFirstName,
+}: {
+  portfolio: CustomerPortfolio | null
+  customerFirstName: string
+}) {
+  if (!portfolio) {
+    return (
+      <EmptyState
+        icon={IconShieldOff}
+        title="No active loan for this customer"
+        description={`Once you approve a loan for ${customerFirstName}, its repayment performance shows up here.`}
+      />
+    )
+  }
+
+  const riskChanged = portfolio.riskAtApproval !== portfolio.currentRisk
+  const riskRank: Record<string, number> = { low: 0, medium: 1, high: 2 }
+  const riskWorsened = riskRank[portfolio.currentRisk] > riskRank[portfolio.riskAtApproval]
+
+  return (
+    <div className="flex flex-col gap-4">
+      <div className="flex flex-col gap-4 rounded-xl border border-border bg-card p-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-0.5">
+          <span className="text-sm font-medium text-foreground">{portfolio.productName}</span>
+          <span className="font-mono text-xs tabular-nums text-muted-foreground">
+            {formatRwf(portfolio.amount)} · disbursed {portfolio.disbursedAt}
+          </span>
+          <span className="text-xs text-muted-foreground">Next payment {portfolio.nextPaymentAt}</span>
+        </div>
+        <div className="flex items-center gap-3">
+          {portfolio.daysLate > 0 ? (
+            <span className="font-mono text-xs tabular-nums text-muted-foreground">
+              {portfolio.daysLate} days late
+            </span>
+          ) : null}
+          <StatusBadge label={loanStatusLabel[portfolio.status]} tone={loanStatusTone[portfolio.status]} />
+        </div>
+      </div>
+
+      <div className="flex items-center gap-3 rounded-xl border border-border bg-card p-4">
+        <span className="text-sm text-muted-foreground">Menya risk since approval:</span>
+        <RiskTag level={portfolio.riskAtApproval} />
+        <span className="text-muted-foreground">→</span>
+        <RiskTag level={portfolio.currentRisk} />
+        {riskChanged ? (
+          riskWorsened ? (
+            <IconTrendingUp className="size-4 text-destructive" />
+          ) : (
+            <IconTrendingDown className="size-4 text-success" />
+          )
+        ) : null}
+      </div>
+
+      {portfolio.earlyWarnings.length ? (
+        <div className="flex flex-col gap-2 rounded-xl border border-warning-border bg-warning-soft p-4">
+          <h2 className="flex items-center gap-1.5 text-sm font-semibold text-foreground">
+            <IconAlertTriangle className="size-4 text-warning" />
+            Early warning
+          </h2>
+          <ul className="flex flex-col gap-1">
+            {portfolio.earlyWarnings.map((w) => (
+              <li key={w} className="text-sm text-muted-foreground">
+                {w}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
+
+      <div className="rounded-xl border border-border bg-card p-4">
+        <h2 className="mb-3 text-sm font-semibold text-foreground">Repayments, last 6 months</h2>
+        <div className="flex gap-2">
+          {portfolio.repaymentHistory.map((entry) => (
+            <div key={entry.month} className="flex flex-col items-center gap-1.5">
+              <span
+                className={cn(
+                  "size-6 rounded-md",
+                  entry.outcome === "on_time" ? "bg-success" : "bg-destructive"
+                )}
+                title={entry.outcome === "on_time" ? "On time" : "Late"}
+              />
+              <span className="text-xs text-muted-foreground">{entry.month}</span>
+            </div>
+          ))}
+        </div>
+      </div>
     </div>
   )
 }

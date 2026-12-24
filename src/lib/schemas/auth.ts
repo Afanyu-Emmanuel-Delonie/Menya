@@ -6,7 +6,7 @@ export const staffLoginSchema = z.object({
 })
 export type StaffLoginValues = z.infer<typeof staffLoginSchema>
 
-const rwandaPhone = z
+export const rwandaPhone = z
   .string()
   .min(1, "Enter your phone number")
   .regex(/^(\+?250|0)?7\d{8}$/, "Enter a valid Rwandan phone number")

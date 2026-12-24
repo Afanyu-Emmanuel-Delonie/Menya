@@ -19,6 +19,7 @@ import { getDataFeeds } from "@/lib/data/data-apis"
 import { getInstitutionNavCounts } from "@/lib/data/institution-nav-counts"
 import { DEMO_USERS, type InstitutionRole } from "@/lib/auth/mock-users"
 import { institutionKindConfig } from "@/features/institution/config"
+import { OfficerDashboard } from "@/features/institution/pages/officer-dashboard"
 import type { InstitutionDetail } from "@/types/institution"
 import type { DataFeedRun } from "@/types/data-apis"
 import type { InstitutionKind } from "@/types/registration"
@@ -37,6 +38,12 @@ const appStatusTone: Record<string, "warning" | "info" | "positive"> = {
 }
 
 export function InstitutionDashboard({ type }: { type: InstitutionKind }) {
+  const { user } = useAuth()
+  if (user?.role === "loan_officer") return <OfficerDashboard type={type} />
+  return <AdminInstitutionDashboard type={type} />
+}
+
+function AdminInstitutionDashboard({ type }: { type: InstitutionKind }) {
   const { user } = useAuth()
   const [detail, setDetail] = useState<InstitutionDetail | null | undefined>(undefined)
   const [feeds, setFeeds] = useState<DataFeedRun[]>([])

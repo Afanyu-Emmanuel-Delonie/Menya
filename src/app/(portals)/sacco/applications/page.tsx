@@ -1,12 +1,5 @@
-import { IconFileText } from "@tabler/icons-react"
-import { ComingSoonPage } from "@/components/shared/coming-soon-page"
+import { ApplicationsPage } from "@/features/institution/pages/applications-page"
 
 export default function SaccoApplicationsPage() {
-  return (
-    <ComingSoonPage
-      title="Loan Applications"
-      subtitle="Applications submitted by members, with their Menya score."
-      icon={IconFileText}
-    />
-  )
+  return <ApplicationsPage type="sacco" />
 }

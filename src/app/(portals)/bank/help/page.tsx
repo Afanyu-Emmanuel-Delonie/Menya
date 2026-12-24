@@ -1,6 +1,5 @@
-import { IconHelpCircle } from "@tabler/icons-react"
-import { ComingSoonPage } from "@/components/shared/coming-soon-page"
+import { HelpPage } from "@/features/institution/pages/help-page"
 
 export default function BankHelpPage() {
-  return <ComingSoonPage title="Help" icon={IconHelpCircle} />
+  return <HelpPage type="bank" />
 }
