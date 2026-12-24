@@ -36,7 +36,7 @@ export function ResetPasswordForm({ expired }: { expired: boolean }) {
           <p className="text-sm text-muted-foreground">
             Password reset links only work for 30 minutes. Request a new one to continue.
           </p>
-          <Button render={<Link href="/forgot-password" />} className="h-11 w-full">
+          <Button render={<Link href="/forgot-password" />} nativeButton={false} className="h-11 w-full">
             Request a new link
           </Button>
         </div>
@@ -52,7 +52,7 @@ export function ResetPasswordForm({ expired }: { expired: boolean }) {
             <IconCircleCheck className="size-7" />
           </span>
           <p className="text-sm text-muted-foreground">You can now sign in with your new password.</p>
-          <Button render={<Link href="/login" />} className="h-11 w-full">
+          <Button render={<Link href="/login" />} nativeButton={false} className="h-11 w-full">
             Sign in
           </Button>
         </div>

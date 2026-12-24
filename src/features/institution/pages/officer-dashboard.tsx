@@ -179,7 +179,7 @@ export function OfficerDashboard({ type }: { type: InstitutionKind }) {
                   </div>
                   <div className="flex shrink-0 items-center gap-3">
                     <SlaTimer hours={task.slaHours} />
-                    <Button variant="outline" size="sm" render={<Link href={task.actionHref} />}>
+                    <Button variant="outline" size="sm" render={<Link href={task.actionHref} />} nativeButton={false}>
                       {task.actionLabel}
                     </Button>
                   </div>
