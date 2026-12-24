@@ -1,7 +1,13 @@
 ﻿import type { StaffRole } from "@/types/staff"
 
 export type AccountType = "super_admin" | "bank" | "sacco" | "inclusion" | "group" | "member"
-export type InstitutionRole = "admin" | "loan_officer"
+export type InstitutionRole =
+  | "admin"
+  | "branch_manager"
+  | "loan_officer"
+  | "credit_analyst"
+  | "data_officer"
+  | "viewer"
 export type GroupRole = "leader" | "member"
 export type DemoRole = StaffRole | InstitutionRole | GroupRole
 
@@ -22,6 +28,10 @@ export type DemoUser = {
   groupName?: string
   /** A savings group still waiting on Menya approval. */
   pendingApproval?: boolean
+  /** Which branch this institution staff member belongs to. Unset for an all-branches role (e.g. Admin). */
+  branchId?: string
+  /** Overrides the role's default loan approval limit for this person, in RWF. */
+  approvalLimitRwf?: number
 }
 
 // Demo-only, plain-text credentials â€” this is a frontend prototype with no
@@ -54,6 +64,40 @@ export const DEMO_USERS: DemoUser[] = [
     password: "demo1234",
     institutionId: "bank-of-kigali",
     institutionName: "Bank of Kigali",
+    branchId: "branch-bk-hq",
+    approvalLimitRwf: 2000000,
+  },
+  {
+    id: "u-bank-branch-manager",
+    accountType: "bank",
+    role: "branch_manager",
+    name: "Immaculee Nyirahabimana",
+    email: "manager.remera@bk.menya.test",
+    password: "demo1234",
+    institutionId: "bank-of-kigali",
+    institutionName: "Bank of Kigali",
+    branchId: "branch-bk-remera",
+  },
+  {
+    id: "u-bank-credit-analyst",
+    accountType: "bank",
+    role: "credit_analyst",
+    name: "Theogene Mukamana",
+    email: "analyst@bk.menya.test",
+    password: "demo1234",
+    institutionId: "bank-of-kigali",
+    institutionName: "Bank of Kigali",
+    branchId: "branch-bk-musanze",
+  },
+  {
+    id: "u-bank-data-officer",
+    accountType: "bank",
+    role: "data_officer",
+    name: "Pelagie Nkurunziza",
+    email: "data@bk.menya.test",
+    password: "demo1234",
+    institutionId: "bank-of-kigali",
+    institutionName: "Bank of Kigali",
   },
   {
     id: "u-sacco-admin",
@@ -74,6 +118,8 @@ export const DEMO_USERS: DemoUser[] = [
     password: "demo1234",
     institutionId: "umurenge-sacco-nyarugenge",
     institutionName: "Umurenge SACCO Nyarugenge",
+    branchId: "branch-sacco-hq",
+    approvalLimitRwf: 1000000,
   },
   {
     id: "u-inclusion-partner",
@@ -189,7 +235,11 @@ export function roleLabel(role: DemoRole): string {
     admin: "Admin",
     analyst: "Analyst",
     support: "Support",
+    branch_manager: "Branch Manager",
     loan_officer: "Loan Officer",
+    credit_analyst: "Credit Analyst",
+    data_officer: "Data Officer",
+    viewer: "Viewer / Auditor",
     leader: "Group leader",
     member: "Member",
   }

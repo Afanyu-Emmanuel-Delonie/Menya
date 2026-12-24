@@ -1,5 +1,6 @@
 "use client"
 
+import type { ReactNode } from "react"
 import { IconSearch } from "@tabler/icons-react"
 
 import { SidebarTrigger } from "@/components/ui/sidebar"
@@ -12,11 +13,13 @@ export function SiteHeader({
   notificationsHref = "/admin/notifications",
   settingsHref = "/admin/settings",
   onSignOut,
+  branchSwitcher,
 }: {
   user: AppUser
   notificationsHref?: string
   settingsHref?: string
   onSignOut?: () => void
+  branchSwitcher?: ReactNode
 }) {
   return (
     <header className="sticky top-0 z-10 flex h-16 shrink-0 items-center gap-3 border-b border-border bg-background px-6">
@@ -31,6 +34,7 @@ export function SiteHeader({
       </div>
 
       <div className="ml-auto flex items-center gap-2">
+        {branchSwitcher}
         <NotificationsDropdown viewAllHref={notificationsHref} />
         <NavUser user={user} settingsHref={settingsHref} onSignOut={onSignOut} />
       </div>

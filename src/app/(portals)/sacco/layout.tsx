@@ -6,8 +6,10 @@ import { useRouter } from "next/navigation"
 import { SidebarProvider, SidebarInset } from "@/components/ui/sidebar"
 import { AppSidebar } from "@/components/layout/app-sidebar"
 import { SiteHeader } from "@/components/layout/site-header"
+import { BranchSwitcher } from "@/components/shared/branch-switcher"
 import { institutionFooterNav, institutionNav, institutionRoleLabel } from "@/components/layout/nav-config"
 import { getInstitutionNavCounts } from "@/lib/data/institution-nav-counts"
+import { branchScopeFor } from "@/lib/roles"
 import type { InstitutionRole } from "@/lib/auth/mock-users"
 import { PortalGuard } from "@/lib/auth/portal-guard"
 import { useAuth } from "@/lib/auth/use-auth"
@@ -42,7 +44,22 @@ function SaccoChrome({ children }: { children: ReactNode }) {
         onSignOut={handleSignOut}
       />
       <SidebarInset>
-        <SiteHeader user={appUser} settingsHref="/sacco/settings" notificationsHref="/sacco/notifications" onSignOut={handleSignOut} />
+        <SiteHeader
+          user={appUser}
+          settingsHref="/sacco/settings"
+          notificationsHref="/sacco/notifications"
+          onSignOut={handleSignOut}
+          branchSwitcher={
+            user.institutionId ? (
+              <BranchSwitcher
+                type="sacco"
+                institutionId={user.institutionId}
+                scope={branchScopeFor(role)}
+                lockedBranchId={user.branchId ?? null}
+              />
+            ) : undefined
+          }
+        />
         <div className="flex min-w-0 flex-1 flex-col gap-4 p-4 md:p-6">{children}</div>
       </SidebarInset>
     </SidebarProvider>

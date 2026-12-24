@@ -1,5 +1,7 @@
 import { rwandaDistricts } from "@/lib/schemas/auth"
 import { DEMO_USERS } from "@/lib/auth/mock-users"
+import { getApplicationDecision } from "@/lib/data/application-decisions"
+import { getExternalApplications } from "@/lib/data/external-applications"
 import type {
   BehaviourFactor,
   ConsentTimelineEvent,
@@ -9,6 +11,7 @@ import type {
   CustomerDetail,
   DataSourceDetail,
   DataSourceKind,
+  LoanApplication,
   RecommendedProduct,
   RiskLevel,
 } from "@/types/customer"
@@ -264,6 +267,39 @@ function buildConsentTimeline(status: CustomerConsentStatus): ConsentTimelineEve
     events.push({ label: "Expires", at: "12 Mar 2027" })
   }
   return events
+}
+
+export function getApplications(institutionId: string, kind: InstitutionKind): LoanApplication[] {
+  const customers = getCustomers(institutionId, kind)
+  const fromCustomers = customers.flatMap((customer) => {
+    const seed = seedFromId(customer.id)
+    return buildApplications(seed, kind).map((app) => ({
+      ...app,
+      status: getApplicationDecision(institutionId, app.id) ?? app.status,
+      customerId: customer.id,
+      customerName: customer.name,
+      customerMaskedId: customer.maskedId,
+      district: customer.district,
+      officerName: customer.officerName,
+      inclusionScore: customer.inclusionScore,
+      riskLevel: customer.riskLevel,
+    }))
+  })
+
+  const external = getExternalApplications(institutionId).map((app) => ({
+    ...app,
+    status: getApplicationDecision(institutionId, app.id) ?? app.status,
+  }))
+
+  return [...external, ...fromCustomers]
+}
+
+export function getApplicationById(
+  institutionId: string,
+  kind: InstitutionKind,
+  id: string
+): LoanApplication | undefined {
+  return getApplications(institutionId, kind).find((app) => app.id === id)
 }
 
 export function getCustomerDetail(

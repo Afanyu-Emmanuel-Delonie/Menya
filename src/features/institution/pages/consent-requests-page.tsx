@@ -25,6 +25,7 @@ export function ConsentRequestsPage({ type }: { type: InstitutionKind }) {
   const [terms, setTerms] = useState<ConsentTerms | null>(null)
   const [termsOpen, setTermsOpen] = useState(false)
   const [consentTarget, setConsentTarget] = useState<Customer | null>(null)
+  const [page, setPage] = useState(1)
 
   const isAdmin = user?.role === "admin"
   const people = institutionKindConfig[type].people
@@ -36,6 +37,7 @@ export function ConsentRequestsPage({ type }: { type: InstitutionKind }) {
     }
     setCustomers(getCustomers(user.institutionId, type))
     setTerms(getConsentTerms(user.institutionId))
+    setPage(1)
   }, [user?.institutionId, type])
 
   const scoped = useMemo(() => {
@@ -72,6 +74,11 @@ export function ConsentRequestsPage({ type }: { type: InstitutionKind }) {
       ),
     [scoped]
   )
+
+  const pageSize = 10
+  const totalPages = Math.max(1, Math.ceil(needsResponse.length / pageSize))
+  const safePage = Math.min(page, totalPages)
+  const pageItems = needsResponse.slice((safePage - 1) * pageSize, safePage * pageSize)
 
   if (customers === null || terms === null) {
     return (
@@ -145,22 +152,43 @@ export function ConsentRequestsPage({ type }: { type: InstitutionKind }) {
             description={`No ${people.toLowerCase()} are waiting on a consent decision right now.`}
           />
         ) : (
-          <ul className="flex flex-col divide-y divide-border rounded-xl border border-border bg-card">
-            {needsResponse.map((c) => (
-              <li key={c.id} className="flex items-center justify-between gap-3 p-3">
-                <Link href={`/${type}/customers/${c.id}`} className="flex flex-col hover:underline">
-                  <span className="text-sm font-medium text-foreground">{c.name}</span>
-                  <span className="text-xs text-muted-foreground">{c.district}</span>
-                </Link>
-                <div className="flex shrink-0 items-center gap-3">
-                  <CustomerConsentBadge status={c.consentStatus} expiresAt={c.consentExpiresAt} />
-                  <Button variant="outline" size="sm" onClick={() => setConsentTarget(c)}>
-                    Request again
-                  </Button>
-                </div>
-              </li>
-            ))}
-          </ul>
+          <>
+            <ul className="flex flex-col divide-y divide-border rounded-xl border border-border bg-card">
+              {pageItems.map((c) => (
+                <li key={c.id} className="flex items-center justify-between gap-3 p-3">
+                  <Link href={`/${type}/customers/${c.id}`} className="flex flex-col hover:underline">
+                    <span className="text-sm font-medium text-foreground">{c.name}</span>
+                    <span className="text-xs text-muted-foreground">{c.district}</span>
+                  </Link>
+                  <div className="flex shrink-0 items-center gap-3">
+                    <CustomerConsentBadge status={c.consentStatus} expiresAt={c.consentExpiresAt} />
+                    <Button variant="outline" size="sm" onClick={() => setConsentTarget(c)}>
+                      Request again
+                    </Button>
+                  </div>
+                </li>
+              ))}
+            </ul>
+
+            <div className="flex items-center justify-between text-sm text-muted-foreground">
+              <span>
+                Page {safePage} of {totalPages}
+              </span>
+              <div className="flex gap-2">
+                <Button variant="outline" size="sm" disabled={safePage <= 1} onClick={() => setPage(safePage - 1)}>
+                  Previous
+                </Button>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  disabled={safePage >= totalPages}
+                  onClick={() => setPage(safePage + 1)}
+                >
+                  Next
+                </Button>
+              </div>
+            </div>
+          </>
         )}
       </div>
 
