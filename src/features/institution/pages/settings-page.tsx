@@ -432,7 +432,7 @@ export function SettingsPage({ type }: { type: InstitutionKind }) {
         {/* ── Data sharing ── */}
         {canManageDataSharing ? (
           <TabsContent value="data-sharing" className="pt-4">
-            <DataSharingTab orgId={user.institutionId ?? ""} />
+            <DataSharingTab orgId={user.institutionId ?? ""} type={type} />
           </TabsContent>
         ) : null}
       </Tabs>

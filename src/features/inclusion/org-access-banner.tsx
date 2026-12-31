@@ -19,7 +19,7 @@ export function OrgAccessBanner() {
           <IconClock className="size-4 text-muted-foreground" />
           You don&apos;t have access to any institution&apos;s data yet.
         </div>
-        <Button size="sm" render={<Link href={`${basePath}/partners`} />}>
+        <Button size="sm" render={<Link href={`${basePath}/partners`} />} nativeButton={false}>
           Request access
         </Button>
       </div>
@@ -63,7 +63,7 @@ export function OrgAccessBanner() {
         {banner.text}
       </div>
       {canRetry ? (
-        <Button size="sm" variant="outline" render={<Link href={`${basePath}/partners`} />}>
+        <Button size="sm" variant="outline" render={<Link href={`${basePath}/partners`} />} nativeButton={false}>
           Request again
         </Button>
       ) : null}

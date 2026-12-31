@@ -3,6 +3,7 @@ import type {
   AccessLogEntry,
   AgreementDurationMonths,
   ApproveAgreementInput,
+  DataScopeArea,
   DataSharingAgreement,
   Partner,
 } from "@/types/data-sharing"
@@ -92,9 +93,10 @@ export function approveAgreement(id: string, input: ApproveAgreementInput): Data
     status: "active",
     start: today,
     expires: addMonths(today, input.durationMonths),
-    programmeIds: input.programmeIds,
+    scopeAreas: input.scopeAreas,
     durationMonths: input.durationMonths,
     declineReason: null,
+    responseNote: input.note?.trim() || null,
   })
 }
 
@@ -122,6 +124,7 @@ export function requestAccess(input: {
   orgKind: InstitutionKind
   orgName: string
   purpose: string
+  scopeAreas: DataScopeArea[]
   durationMonths: AgreementDurationMonths
 }): DataSharingAgreement {
   const all = getAgreements()
@@ -133,6 +136,7 @@ export function requestAccess(input: {
     orgName: input.orgName,
     purpose: input.purpose,
     scope: "aggregate",
+    scopeAreas: input.scopeAreas,
     programmeIds: [],
     durationMonths: input.durationMonths,
     requestedAt: isoDate(new Date()),
@@ -140,10 +144,19 @@ export function requestAccess(input: {
     expires: null,
     status: "pending",
     declineReason: null,
+    responseNote: null,
     lastAccessAt: null,
   }
   writeAll(AGREEMENTS_KEY, [...all, agreement])
   return agreement
+}
+
+/** A partner withdraws their own still-pending request — it disappears rather than becoming "declined". */
+export function withdrawAgreement(id: string): void {
+  writeAll(
+    AGREEMENTS_KEY,
+    getAgreements().filter((a) => a.id !== id)
+  )
 }
 
 // ─── Access log ─────────────────────────────────────────────────────────────
@@ -156,6 +169,22 @@ export function getAccessLogForOrg(orgId: string): AccessLogEntry[] {
   return getAccessLog()
     .filter((l) => l.orgId === orgId)
     .sort((a, b) => b.at.localeCompare(a.at))
+}
+
+export function getAccessLogForAgreement(agreementId: string): AccessLogEntry[] {
+  return getAccessLog()
+    .filter((l) => l.agreementId === agreementId)
+    .sort((a, b) => b.at.localeCompare(a.at))
+}
+
+/** How many times this agreement's partner viewed a page during the current calendar month. */
+export function getViewsThisMonth(agreementId: string): number {
+  const now = new Date()
+  return getAccessLog().filter((l) => {
+    if (l.agreementId !== agreementId) return false
+    const d = new Date(l.at)
+    return d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth()
+  }).length
 }
 
 export function logPartnerAccess(agreementId: string, partnerId: string, orgId: string, userName: string, page: string) {
