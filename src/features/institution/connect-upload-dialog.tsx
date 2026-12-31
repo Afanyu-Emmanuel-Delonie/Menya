@@ -40,7 +40,7 @@ export function ConnectUploadDialog({
 }) {
   const [open, setOpen] = useState(false)
   const [mode, setMode] = useState<"connect" | "upload">("connect")
-  const [source, setSource] = useState<FeedSource | null>(null)
+  const [source, setSource] = useState<FeedSource | "">("")
   const [file, setFile] = useState<File | null>(null)
   const [submitting, setSubmitting] = useState(false)
 
@@ -50,13 +50,13 @@ export function ConnectUploadDialog({
 
   function reset() {
     setMode("connect")
-    setSource(null)
+    setSource("")
     setFile(null)
     setSubmitting(false)
   }
 
   async function handleSubmit() {
-    if (!source) {
+    if (!source || source === "") {
       toast.error("Choose a data source first.")
       return
     }
@@ -104,7 +104,7 @@ export function ConnectUploadDialog({
         </DialogHeader>
 
         <div className="flex flex-col gap-3">
-          <Select value={source ?? undefined} onValueChange={(v) => setSource(v as FeedSource)}>
+          <Select value={source} onValueChange={(v) => setSource(v as FeedSource)}>
             <SelectTrigger className="h-10 w-full">
               <SelectValue placeholder="Choose a source" />
             </SelectTrigger>

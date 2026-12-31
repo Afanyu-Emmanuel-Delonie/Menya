@@ -9,6 +9,7 @@ export type PermissionArea =
   | "products"
   | "organisation"
   | "settings"
+  | "inclusion"
 
 export type PermissionLevel = "none" | "view" | "create" | "edit" | "approve"
 
@@ -42,6 +43,7 @@ export const permissionAreaLabel: Record<PermissionArea, string> = {
   products: "Products",
   organisation: "Organisation",
   settings: "Settings",
+  inclusion: "Inclusion programmes",
 }
 
 const roleDefinitions: Record<InstitutionRole, InstitutionRoleDefinition> = {
@@ -60,6 +62,7 @@ const roleDefinitions: Record<InstitutionRole, InstitutionRoleDefinition> = {
       products: "approve",
       organisation: "approve",
       settings: "approve",
+      inclusion: "none",
     },
   },
   branch_manager: {
@@ -77,6 +80,7 @@ const roleDefinitions: Record<InstitutionRole, InstitutionRoleDefinition> = {
       products: "view",
       organisation: "view",
       settings: "view",
+      inclusion: "none",
     },
   },
   loan_officer: {
@@ -94,6 +98,7 @@ const roleDefinitions: Record<InstitutionRole, InstitutionRoleDefinition> = {
       products: "create",
       organisation: "none",
       settings: "view",
+      inclusion: "none",
     },
   },
   credit_analyst: {
@@ -111,6 +116,7 @@ const roleDefinitions: Record<InstitutionRole, InstitutionRoleDefinition> = {
       products: "view",
       organisation: "none",
       settings: "view",
+      inclusion: "none",
     },
   },
   data_officer: {
@@ -128,6 +134,25 @@ const roleDefinitions: Record<InstitutionRole, InstitutionRoleDefinition> = {
       products: "view",
       organisation: "none",
       settings: "view",
+      inclusion: "none",
+    },
+  },
+  inclusion_officer: {
+    id: "inclusion_officer",
+    label: "Inclusion Officer",
+    description: "Manages inclusion segments, programmes, learning and outreach. No client-identifying data or credit decisions.",
+    isDefault: true,
+    scope: "all_branches",
+    permissions: {
+      customers: "none",
+      consent: "none",
+      data: "none",
+      applications: "none",
+      decisions: "none",
+      products: "none",
+      organisation: "none",
+      settings: "view",
+      inclusion: "edit",
     },
   },
   viewer: {
@@ -145,6 +170,7 @@ const roleDefinitions: Record<InstitutionRole, InstitutionRoleDefinition> = {
       products: "view",
       organisation: "view",
       settings: "view",
+      inclusion: "view",
     },
   },
 }

@@ -7,6 +7,7 @@ export type InstitutionRole =
   | "loan_officer"
   | "credit_analyst"
   | "data_officer"
+  | "inclusion_officer"
   | "viewer"
 export type GroupRole = "leader" | "member"
 export type DemoRole = StaffRole | InstitutionRole | GroupRole
@@ -32,6 +33,8 @@ export type DemoUser = {
   branchId?: string
   /** Overrides the role's default loan approval limit for this person, in RWF. */
   approvalLimitRwf?: number
+  /** Inclusion Partner accounts only: which partner organisation (lib/mock/data-sharing.ts) this person represents. */
+  partnerOrgId?: string
 }
 
 // Demo-only, plain-text credentials â€” this is a frontend prototype with no
@@ -100,6 +103,16 @@ export const DEMO_USERS: DemoUser[] = [
     institutionName: "Bank of Kigali",
   },
   {
+    id: "u-bank-inclusion-officer",
+    accountType: "bank",
+    role: "inclusion_officer",
+    name: "Solange Umutoni",
+    email: "inclusion@bk.menya.test",
+    password: "demo1234",
+    institutionId: "bank-of-kigali",
+    institutionName: "Bank of Kigali",
+  },
+  {
     id: "u-sacco-admin",
     accountType: "sacco",
     role: "admin",
@@ -122,12 +135,41 @@ export const DEMO_USERS: DemoUser[] = [
     approvalLimitRwf: 1000000,
   },
   {
+    id: "u-sacco-inclusion-officer",
+    accountType: "sacco",
+    role: "inclusion_officer",
+    name: "Josiane Uwimana",
+    email: "inclusion@sacco.menya.test",
+    password: "demo1234",
+    institutionId: "umurenge-sacco-nyarugenge",
+    institutionName: "Umurenge SACCO Nyarugenge",
+  },
+  {
     id: "u-inclusion-partner",
     accountType: "inclusion",
     role: "admin",
     name: "Patrick Nshuti",
     email: "partner@inclusion.menya.test",
     password: "demo1234",
+    partnerOrgId: "partner-ngo",
+  },
+  {
+    id: "u-inclusion-partner-gov",
+    accountType: "inclusion",
+    role: "admin",
+    name: "Doreen Ingabire",
+    email: "partner2@inclusion.menya.test",
+    password: "demo1234",
+    partnerOrgId: "partner-gov",
+  },
+  {
+    id: "u-inclusion-partner-new",
+    accountType: "inclusion",
+    role: "admin",
+    name: "Claude Mugisha",
+    email: "partner3@inclusion.menya.test",
+    password: "demo1234",
+    partnerOrgId: "partner-new",
   },
   {
     id: "u-group-leader",
@@ -239,6 +281,7 @@ export function roleLabel(role: DemoRole): string {
     loan_officer: "Loan Officer",
     credit_analyst: "Credit Analyst",
     data_officer: "Data Officer",
+    inclusion_officer: "Inclusion Officer",
     viewer: "Viewer / Auditor",
     leader: "Group leader",
     member: "Member",

@@ -1,6 +1,6 @@
-import type { Customer } from "@/types/customer"
+import type { Customer, CustomerConsentStatus } from "@/types/customer"
 import type { LoanApplication } from "@/types/customer"
-import type { FollowUp, FollowUpType, OfficerPerformance } from "@/types/officer"
+import type { FollowUp, FollowUpType, OfficerPerformance, OfficerAnalytics } from "@/types/officer"
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 
@@ -14,6 +14,8 @@ function formatDate(date: Date) {
   return `${date.getDate()} ${MONTHS[date.getMonth()]} ${date.getFullYear()}`
 }
 
+const TREND_MONTHS = ["Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+
 const overrideReasonPool = [
   "Stronger collateral than Menya could see",
   "Long-standing customer relationship",
@@ -25,6 +27,56 @@ const overrideReasonPool = [
 export function getApprovalLimit(officerName: string): number {
   const seed = seedFromName(officerName)
   return 1_500_000 + (seed % 6) * 250_000
+}
+
+export function getOfficerAnalytics(
+  officerName: string,
+  myApplications: LoanApplication[],
+  myCustomers: Customer[]
+): OfficerAnalytics {
+  const seed = seedFromName(officerName)
+
+  // decisions trend — 6 months of approved / declined
+  const decisionsTrend = TREND_MONTHS.map((month, i) => ({
+    month,
+    approved: 2 + ((seed + i * 3) % 6),
+    declined: 1 + ((seed + i * 2) % 3),
+  }))
+
+  // pipeline breakdown
+  const pipeline = {
+    submitted: myApplications.filter((a) => a.status === "submitted").length,
+    in_review: myApplications.filter((a) => a.status === "in_review").length,
+    approved: myApplications.filter((a) => a.status === "approved").length,
+    declined: myApplications.filter((a) => a.status === "declined").length,
+  }
+
+  // consent health
+  const consentCounts: Record<CustomerConsentStatus, number> = {
+    active: 0, pending: 0, expired: 0, withdrawn: 0, declined: 0,
+  }
+  for (const c of myCustomers) consentCounts[c.consentStatus]++
+  const expiringSoon = myCustomers.filter(
+    (c) =>
+      c.consentStatus === "active" &&
+      c.consentExpiresAt &&
+      !Number.isNaN(new Date(c.consentExpiresAt).getTime()) &&
+      new Date(c.consentExpiresAt).getTime() <= Date.now() + 30 * 24 * 60 * 60 * 1000
+  ).length
+
+  // portfolio risk — seeded summary
+  const activeLoans = 4 + (seed % 8)
+  const lateCount = seed % 3
+  const watchCount = 1 + (seed % 2)
+  const onTimeRate = Math.round(((activeLoans - lateCount) / activeLoans) * 100)
+  const totalOutstanding = (800_000 + (seed % 12) * 200_000) * activeLoans
+
+  return {
+    decisionsTrend,
+    pipeline,
+    consentHealth: { ...consentCounts, expiringSoon },
+    portfolioRisk: { activeLoans, lateCount, watchCount, onTimeRate, totalOutstanding },
+  }
 }
 
 export function getOfficerPerformance(officerName: string, myApplications: LoanApplication[]): OfficerPerformance {

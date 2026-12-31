@@ -8,6 +8,8 @@ import { AppSidebar } from "@/components/layout/app-sidebar"
 import { SiteHeader } from "@/components/layout/site-header"
 import { BranchSwitcher } from "@/components/shared/branch-switcher"
 import { institutionFooterNav, institutionNav, institutionRoleLabel } from "@/components/layout/nav-config"
+import { InclusionProvider } from "@/features/inclusion/inclusion-context"
+import { InternalTeamChip } from "@/features/inclusion/internal-team-chip"
 import { getInstitutionNavCounts } from "@/lib/data/institution-nav-counts"
 import { branchScopeFor } from "@/lib/roles"
 import type { InstitutionRole } from "@/lib/auth/mock-users"
@@ -33,6 +35,8 @@ function BankChrome({ children }: { children: ReactNode }) {
     router.push("/login")
   }
 
+  const isInclusionOfficer = role === "inclusion_officer"
+
   return (
     <SidebarProvider>
       <AppSidebar
@@ -40,7 +44,7 @@ function BankChrome({ children }: { children: ReactNode }) {
         footerNavItems={institutionFooterNav("bank")}
         subtitle={user.institutionName}
         user={appUser}
-        homeUrl="/bank/dashboard"
+        homeUrl={isInclusionOfficer ? "/bank/inclusion/overview" : "/bank/dashboard"}
         onSignOut={handleSignOut}
       />
       <SidebarInset>
@@ -48,9 +52,12 @@ function BankChrome({ children }: { children: ReactNode }) {
           user={appUser}
           settingsHref="/bank/settings"
           notificationsHref="/bank/notifications"
+          showTeamLink={role === "admin"}
           onSignOut={handleSignOut}
           branchSwitcher={
-            user.institutionId ? (
+            isInclusionOfficer ? (
+              <InternalTeamChip institutionName={user.institutionName ?? "Your institution"} />
+            ) : user.institutionId ? (
               <BranchSwitcher
                 type="bank"
                 institutionId={user.institutionId}
@@ -60,7 +67,9 @@ function BankChrome({ children }: { children: ReactNode }) {
             ) : undefined
           }
         />
-        <div className="flex min-w-0 flex-1 flex-col gap-4 p-4 md:p-6">{children}</div>
+        <div className="flex min-h-0 flex-1 flex-col overflow-y-auto">
+          <div className="flex min-w-0 flex-col gap-6 p-4 pb-10 md:p-6 md:pb-12">{children}</div>
+        </div>
       </SidebarInset>
     </SidebarProvider>
   )
@@ -69,7 +78,19 @@ function BankChrome({ children }: { children: ReactNode }) {
 export default function BankLayout({ children }: { children: ReactNode }) {
   return (
     <PortalGuard accountType="bank">
-      <BankChrome>{children}</BankChrome>
+      <InclusionProviderForRole>{children}</InclusionProviderForRole>
     </PortalGuard>
   )
+}
+
+function InclusionProviderForRole({ children }: { children: ReactNode }) {
+  const { user } = useAuth()
+  if (user?.role === "inclusion_officer") {
+    return (
+      <InclusionProvider mode="internal" type="bank">
+        <BankChrome>{children}</BankChrome>
+      </InclusionProvider>
+    )
+  }
+  return <BankChrome>{children}</BankChrome>
 }
