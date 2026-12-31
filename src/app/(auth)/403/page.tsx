@@ -23,7 +23,7 @@ export default function ForbiddenPage() {
             ? `You're signed in as ${user.name}, so this part of Menya isn't available to you.`
             : "You need to sign in to see this page."}
         </p>
-        <Button render={<Link href={homeHref} />} className="h-11 w-full">
+        <Button render={<Link href={homeHref} />} nativeButton={false} className="h-11 w-full">
           {user ? "Go to your dashboard" : "Sign in"}
         </Button>
       </div>

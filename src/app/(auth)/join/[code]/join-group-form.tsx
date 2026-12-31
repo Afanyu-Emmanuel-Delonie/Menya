@@ -149,7 +149,7 @@ export function JoinGroupForm({ code, expired }: { code: string; expired: boolea
             <IconHourglassOff className="size-7" />
           </span>
           <p className="text-sm text-muted-foreground">Ask your group leader for a new invite code.</p>
-          <Button render={<Link href="/login" />} variant="outline" className="h-11 w-full">
+          <Button render={<Link href="/login" />} nativeButton={false} variant="outline" className="h-11 w-full">
             Back to sign in
           </Button>
         </div>

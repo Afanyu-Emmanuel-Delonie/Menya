@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react"
 import Link from "next/link"
+import { useRouter } from "next/navigation"
 import { IconArrowRight, IconFileText, IconInbox, IconShieldCheck, IconUpload, IconUsers } from "@tabler/icons-react"
 
 import { PageHeader } from "@/components/shared/page-header"
@@ -39,6 +40,13 @@ const appStatusTone: Record<string, "warning" | "info" | "positive"> = {
 
 export function InstitutionDashboard({ type }: { type: InstitutionKind }) {
   const { user } = useAuth()
+  const router = useRouter()
+
+  useEffect(() => {
+    if (user?.role === "inclusion_officer") router.replace(`/${type}/inclusion/overview`)
+  }, [user?.role, type, router])
+
+  if (user?.role === "inclusion_officer") return null
   if (user?.role === "loan_officer") return <OfficerDashboard type={type} />
   return <AdminInstitutionDashboard type={type} />
 }

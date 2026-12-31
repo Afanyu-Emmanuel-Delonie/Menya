@@ -34,7 +34,7 @@ export default function ForgotPasswordPage() {
             If an account exists for that email, we sent a link to reset the password. It&apos;s valid for
             30 minutes.
           </p>
-          <Button render={<Link href="/login" />} variant="outline" className="h-11 w-full">
+          <Button render={<Link href="/login" />} nativeButton={false} variant="outline" className="h-11 w-full">
             Back to sign in
           </Button>
         </div>

@@ -3,6 +3,7 @@ import { IconLayoutGrid, IconUsers, IconShieldCheck, IconPlugConnected, IconFile
 import { can, roleDefinitionFor } from "@/lib/roles"
 import type { InstitutionRole } from "@/lib/auth/mock-users"
 import { institutionKindConfig } from "@/features/institution/config"
+import { inclusionNavGroups } from "@/features/inclusion/inclusion-nav"
 import type { InstitutionKind } from "@/types/registration"
 import type { NavGroup, NavItem } from "@/components/layout/nav-items"
 
@@ -16,6 +17,10 @@ export function institutionNav(
   role: InstitutionRole,
   counts: InstitutionNavCounts = {}
 ): NavGroup[] {
+  if (role === "inclusion_officer") {
+    return inclusionNavGroups(`/${type}/inclusion`, "internal")
+  }
+
   const people = institutionKindConfig[type].people
   const items: NavItem[] = [{ title: "Dashboard", url: `/${type}/dashboard`, icon: IconLayoutGrid }]
 

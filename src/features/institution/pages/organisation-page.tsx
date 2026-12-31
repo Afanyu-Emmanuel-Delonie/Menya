@@ -55,6 +55,7 @@ const AREAS: PermissionArea[] = [
   "products",
   "organisation",
   "settings",
+  "inclusion",
 ]
 
 const LEVEL_LABEL: Record<string, string> = {

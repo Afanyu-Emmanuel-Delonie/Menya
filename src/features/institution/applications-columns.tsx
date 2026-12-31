@@ -132,7 +132,7 @@ export function buildApplicationColumns({
                 </Button>
               </>
             ) : null}
-            <Button variant="ghost" size="icon-sm" aria-label="View" render={<Link href={`/${type}/applications/${app.id}`} />}>
+            <Button variant="ghost" size="icon-sm" aria-label="View" render={<Link href={`/${type}/applications/${app.id}`} />} nativeButton={false}>
               <IconEye className="size-4" />
             </Button>
           </div>

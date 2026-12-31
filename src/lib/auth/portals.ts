@@ -4,7 +4,7 @@ export const PORTAL_HOME: Record<AccountType, string> = {
   super_admin: "/admin/dashboard",
   bank: "/bank/dashboard",
   sacco: "/sacco/dashboard",
-  inclusion: "/inclusion/dashboard",
+  inclusion: "/inclusion/overview",
   group: "/group/dashboard",
   member: "/member/dashboard",
 }

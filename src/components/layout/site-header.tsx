@@ -12,12 +12,14 @@ export function SiteHeader({
   user,
   notificationsHref = "/admin/notifications",
   settingsHref = "/admin/settings",
+  showTeamLink = false,
   onSignOut,
   branchSwitcher,
 }: {
   user: AppUser
   notificationsHref?: string
   settingsHref?: string
+  showTeamLink?: boolean
   onSignOut?: () => void
   branchSwitcher?: ReactNode
 }) {
@@ -36,7 +38,7 @@ export function SiteHeader({
       <div className="ml-auto flex items-center gap-2">
         {branchSwitcher}
         <NotificationsDropdown viewAllHref={notificationsHref} />
-        <NavUser user={user} settingsHref={settingsHref} onSignOut={onSignOut} />
+        <NavUser user={user} settingsHref={settingsHref} showTeamLink={showTeamLink} onSignOut={onSignOut} />
       </div>
     </header>
   )

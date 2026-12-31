@@ -15,7 +15,7 @@ export default function LockedPage() {
           For your safety, we&apos;ve paused sign-in for 15 minutes after several attempts that didn&apos;t
           match. Please wait, then try again.
         </p>
-        <Button render={<Link href="/login" />} variant="outline" className="h-11 w-full">
+        <Button render={<Link href="/login" />} nativeButton={false} variant="outline" className="h-11 w-full">
           Back to sign in
         </Button>
       </div>

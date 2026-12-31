@@ -41,7 +41,7 @@ export function InviteForm({ expired }: { expired: boolean }) {
           <p className="text-sm text-muted-foreground">
             Ask whoever invited you to send a new invite link.
           </p>
-          <Button render={<Link href="/login" />} variant="outline" className="h-11 w-full">
+          <Button render={<Link href="/login" />} nativeButton={false} variant="outline" className="h-11 w-full">
             Back to sign in
           </Button>
         </div>
@@ -59,7 +59,7 @@ export function InviteForm({ expired }: { expired: boolean }) {
           <p className="text-sm text-muted-foreground">
             Your account at {demoInvite.institution} is ready. Sign in to get started.
           </p>
-          <Button render={<Link href="/login" />} className="h-11 w-full">
+          <Button render={<Link href="/login" />} nativeButton={false} className="h-11 w-full">
             Sign in
           </Button>
         </div>
