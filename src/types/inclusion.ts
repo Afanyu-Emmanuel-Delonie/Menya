@@ -73,3 +73,46 @@ export type ImpactSnapshot = {
   topOutcome: string
   trend: { month: string; scoreIndex: number }[]
 }
+
+export type OverviewKpiId = "consented_members" | "active_savers" | "first_time_borrowers" | "programme_reach"
+
+export type OverviewKpi = {
+  id: OverviewKpiId
+  orgId: string
+  orgKind: InstitutionKind
+  label: string
+  caption: string
+  value: number
+  previousValue: number
+  unit: "count" | "percent"
+  /** ~6 trailing periods for the sparkline, oldest first. */
+  trend: { label: string; value: number }[]
+}
+
+/** The breakdowns the overview checks for gaps in who is being reached. */
+export type InclusionGapDimension = "gender" | "age_band" | "district"
+
+export type InclusionGapRow = {
+  orgId: string
+  orgKind: InstitutionKind
+  dimension: InclusionGapDimension
+  group: string
+  memberCount: number
+  savingsUptakePct: number
+  creditUptakePct: number
+}
+
+export type AiInsightActionTarget = "segments" | "programmes" | "outreach" | "learning"
+
+export type AiInsight = {
+  id: string
+  orgId: string
+  orgKind: InstitutionKind
+  text: string
+  reasoning: string
+  dataSource: string
+  actionLabel: string
+  actionTarget: AiInsightActionTarget
+}
+
+export type InsightFeedbackVote = "up" | "down"

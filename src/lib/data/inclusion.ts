@@ -1,14 +1,23 @@
 import {
+  AI_INSIGHTS,
   IMPACT_SNAPSHOTS,
+  INCLUSION_GAPS,
   LEARNING_MODULES,
   OUTREACH_ACTIVITIES,
+  OVERVIEW_AS_OF,
+  OVERVIEW_KPIS,
+  PROGRAMME_SAVINGS_EFFECT,
   PROGRAMMES,
   SEGMENTS,
 } from "@/mock/inclusion"
 import type {
+  AiInsight,
   ImpactSnapshot,
+  InclusionGapRow,
+  InsightFeedbackVote,
   LearningModule,
   OutreachActivity,
+  OverviewKpi,
   Programme,
   Segment,
 } from "@/types/inclusion"
@@ -112,4 +121,51 @@ export function addOutreachActivity(orgId: string, activity: Omit<OutreachActivi
 
 export function getImpactSnapshot(orgId: string): ImpactSnapshot | undefined {
   return IMPACT_SNAPSHOTS.find((s) => s.orgId === orgId)
+}
+
+// ─── Overview (read-only — derived from member data) ────────────────────────
+
+export function getOverviewKpis(orgId: string): OverviewKpi[] {
+  return OVERVIEW_KPIS.filter((k) => k.orgId === orgId)
+}
+
+export function getOverviewAsOf(orgId: string): string | undefined {
+  return OVERVIEW_AS_OF[orgId]
+}
+
+export function getInclusionGaps(orgId: string): InclusionGapRow[] {
+  return INCLUSION_GAPS.filter((g) => g.orgId === orgId)
+}
+
+export function getProgrammeSavingsEffect(programmeId: string): string | undefined {
+  return PROGRAMME_SAVINGS_EFFECT[programmeId]
+}
+
+export function getAiInsights(orgId: string): AiInsight[] {
+  return AI_INSIGHTS.filter((i) => i.orgId === orgId).slice(0, 3)
+}
+
+const INSIGHT_FEEDBACK_KEY = "menya_inclusion_insight_feedback"
+
+function readFeedbackMap(): Record<string, InsightFeedbackVote> {
+  try {
+    const raw = window.localStorage.getItem(INSIGHT_FEEDBACK_KEY)
+    if (raw) return JSON.parse(raw) as Record<string, InsightFeedbackVote>
+  } catch {
+    // ignore — demo-only state
+  }
+  return {}
+}
+
+export function getInsightFeedback(insightId: string): InsightFeedbackVote | null {
+  return readFeedbackMap()[insightId] ?? null
+}
+
+export function recordInsightFeedback(insightId: string, vote: InsightFeedbackVote): void {
+  const map = readFeedbackMap()
+  try {
+    window.localStorage.setItem(INSIGHT_FEEDBACK_KEY, JSON.stringify({ ...map, [insightId]: vote }))
+  } catch {
+    // ignore — demo-only state
+  }
 }
